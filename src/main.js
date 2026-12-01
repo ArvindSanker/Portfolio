@@ -24,10 +24,10 @@
     { n: '02', url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Cards on Checkout', tag: 'Checkout · Razorpay', yr: '', title: 'Gift cards on checkout, <span class="under">when the balance isn\'t enough</span>', plain: 'Gift cards on checkout, when the balance isn\'t enough', out: '+₹38 Cr', outl: 'yearly GMV targeted', img: 'w2', alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment', sum: 'Gift cards come in fixed values. Carts do not. I designed how a customer pays the rest with UPI or a card in the same checkout.', problem: 'Gift cards come in fixed values and carts do not. When the balance fell short, there was no way to pay the difference.', decision: 'Split payment in one checkout: apply the gift card, then pay the rest with UPI or a card.', impact: 'A gift card can now pay for any cart, whatever its balance.' }
   ]
   var H = [
-    ['kit', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
-    ['pots', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
-    ['pass', 'Solo, then family', 'Before marriage I travelled solo. Now it is family trips, on the safer side of the map. Different pace, better company.'],
-    ['rec', 'Influencer, pending', 'I film everything on the road, planning to be a travel influencer. The footage is ready. The editor, also me, is busy. Maybe in future.']
+    ['kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
+    ['pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
+    ['pass', 'Long weekends', 'Solo, then family', 'Before marriage I travelled solo. Now it is family trips, on the safer side of the map. Different pace, better company.'],
+    ['rec', 'Always rolling', 'Influencer, pending', 'I film everything on the road, planning to be a travel influencer. The footage is ready. The editor, also me, is busy. Maybe in future.']
   ]
   var ART = {
     kit: '<div class="art kit"><svg viewBox="0 0 120 100" role="img" aria-label="A red football shirt with the name Arvind and the number 7"><path d="M40 8L22 15 5 33l13 13 10-8v56h64V38l10 8 13-13-17-18-18-7c-5 9-35 9-40 0z" fill="#d8232c"/><path d="M40 8c5 9 35 9 40 0l-4-1c-4 6-28 6-32 0z" fill="#fff"/><text x="60" y="40" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="9" letter-spacing="1.5" fill="#fff">ARVIND</text><text x="60" y="80" text-anchor="middle" font-family="Figtree, sans-serif" font-weight="700" font-size="40" fill="#fff">7</text></svg></div>',
@@ -104,7 +104,7 @@
     '<main>' +
     '<section class="hero" id="hello-sec" aria-label="Introduction">' + SKY +
       '<div class="hero-in"><div class="hero-t"><p class="hello" id="hello">' + hello() + '</p><h1 id="h1"></h1><p id="sub"></p><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><div class="ctl-slot" id="ctl-hero"><div class="skyctl" id="skyctl"><span class="blrw mono">Bengaluru <span class="blr"></span></span><button id="skybtn" aria-label="Change time of day"></button><button id="sndbtn" aria-label="Ambient sound" aria-pressed="false"></button></div></div></div>' +
-      '<div class="me"><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800"></div></div>' +
+      '<div class="me"><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" fetchpriority="high" decoding="sync"></div></div>' +
     '</section>' +
     section('now', '<i class="live-dot"></i>Now', '<h2 data-reveal>Designing at <em>Equiti Group</em></h2><p class="lede" data-reveal>Product design for Equiti\'s trading products, from Bengaluru. New work lands here when it can be shared.</p>', 'now') +
     section('work', 'Selected work', '<h2 data-reveal>Two projects from <em>Razorpay</em></h2><div class="cases">' + P.map(caseStudy).join('') + '</div>') +
@@ -113,10 +113,9 @@
       '<p>I started in Coimbatore in 2017 as a junior graphic designer, then moved to Bengaluru. Orita Sinclair and Simplilearn kept me busy with brand, print, motion graphics and the odd hand-coded web page. Those years taught me to make things read clearly.</p>' +
       '<p>In 2021 I joined Razorpay and stayed for five years, working my way from how the products were communicated into the products themselves. Partway through I spent nine months as a Designer in Residence at 10kDesigners, teaching and mentoring other designers. Razorpay is where I found the work I like most: gift cards, checkout and rewards, the parts of payments with the most moving pieces.</p>' +
       '<p>I\'m at Equiti Group now, as a Senior Product Designer. Away from the screen I\'m usually on a football pitch, on the left wing, or fussing over the plants at home.</p></div>' +
-      '<figure class="polaroid" data-reveal><img src="' + IMG.fun + '" alt="Arvind Sanker, smiling in a cap" loading="lazy"><figcaption class="mono">Arvind, Bengaluru</figcaption></figure></div>') +
-    section('off', 'Off the clock', '<h2 data-reveal>When I\'m <em>not</em> designing</h2><div class="hob">' + H.map(function (h) { return '<div class="hc" data-reveal>' + ART[h[0]] + '<span><h3>' + h[1] + '</h3><p>' + h[2] + '</p></span></div>' }).join('') + '</div>') +
-    section('contact', 'Contact', '<h2 data-reveal>Say hello</h2><button class="mail" data-copy data-reveal>' + EMAIL + '<small>' + COPY + '</small></button><div class="links" data-reveal><a href="https://www.linkedin.com/in/arvind-sanker-k-m-810762117/" target="_blank" rel="noopener">LinkedIn ' + I.out + '</a><a href="https://medium.com/@arvindsanker11" target="_blank" rel="noopener">Medium ' + I.out + '</a><a href="https://x.com/sanker_arvind" target="_blank" rel="noopener">X ' + I.out + '</a></div>') +
-    '</main><footer class="foot mono"><span>Arvind Sanker</span><span>Bengaluru <span class="blr"></span></span></footer>'
+      '<figure class="polaroid" data-reveal><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800"><figcaption class="mono">Arvind, Bengaluru</figcaption></figure></div>') +
+    section('off', 'Off the clock', '<h2 data-reveal>When I\'m <em>not</em> designing</h2><p class="lede" data-reveal>A week, away from the screen.</p><ol class="hob">' + H.map(function (h) { return '<li class="hc" data-reveal>' + ART[h[0]] + '<div class="hc-t"><p class="hc-when mono">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></div></li>' }).join('') + '</ol>') +
+'</main><footer class="foot" id="contact" aria-labelledby="contact-l"><div class="foot-in"><p class="sec-l mono" id="contact-l">Contact</p><h2 data-reveal>Say hello</h2><button class="mail" data-copy data-reveal>' + EMAIL + '<small>' + COPY + '</small></button><div class="links" data-reveal><a href="https://www.linkedin.com/in/arvind-sanker-k-m-810762117/" target="_blank" rel="noopener">LinkedIn ' + I.out + '</a><a href="https://medium.com/@arvindsanker11" target="_blank" rel="noopener">Medium ' + I.out + '</a><a href="https://x.com/sanker_arvind" target="_blank" rel="noopener">X ' + I.out + '</a></div><div class="foot-b mono"><span>© 2026 Arvind Sanker</span><span>Bengaluru <span class="blr"></span></span></div></div></footer>'
 
   var hero = $('#hello-sec'), sky = $('#sky'), sun = $('.sun', sky), moon = $('.moon', sky), top = $('#top')
   // Where the sun or moon sits for each time of day, as % of the hero: low and rising, high, low and setting, high.
@@ -129,7 +128,7 @@
   if (wide.addEventListener) wide.addEventListener('change', moveCtl); else wide.addListener(moveCtl)
   // First fold, a little alive: the sky leans with the cursor in layers (far stars barely, near hills more, the sun or moon most).
   var calmMotion = matchMedia('(prefers-reduced-motion: reduce)').matches, fine = matchMedia('(hover: hover) and (pointer: fine)').matches
-  var layers = [[$('#stars'), 4], [$$('.cloud', sky), 8], [$$('.hills svg', sky)[0], 6], [$$('.hills svg', sky)[1], 11], [$$('.hills svg', sky)[2], 17], [$('.me'), -8]]
+  var layers = [[$('#stars'), 4], [$$('.cloud', sky), 8], [$$('.hills svg', sky)[0], 6], [$$('.hills svg', sky)[1], 11], [$$('.hills svg', sky)[2], 17]]
   var tx = 0, ty = 0, praf = 0
   function lean() { px += (tx - px) * .08; py += (ty - py) * .08
     layers.forEach(function (l) { [].concat(l[0]).forEach(function (el) { if (el) el.style.translate = (px * l[1]).toFixed(2) + 'px ' + (py * l[1] * .5).toFixed(2) + 'px' }) }); placeSun()
@@ -157,7 +156,7 @@
     // Highlight the section you are reading.
     var links = $$('[data-nav]', top), cur = ''
     var navIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var id = e.target.id === 'now' ? '' : e.target.id === 'off' ? 'about' : e.target.id; if (id !== cur) { cur = id; links.forEach(function (l) { var on = l.getAttribute('data-nav') === id; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current') }) } } }) }, { rootMargin: '-40% 0px -55% 0px' })
-    $$('.sec, .hero').forEach(function (s) { navIO.observe(s) })
+    $$('.sec, .hero, .foot').forEach(function (s) { navIO.observe(s) })
     // Sections settle in once as they arrive.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('rv')
