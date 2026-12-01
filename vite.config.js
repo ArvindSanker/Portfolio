@@ -8,7 +8,6 @@ const copyStatic = {
   closeBundle() {
     for (const dir of ['work', 'logos']) cpSync(dir, `dist/${dir}`, { recursive: true })
     cpSync('.nojekyll', 'dist/.nojekyll')
-    cpSync('CNAME', 'dist/CNAME')
   },
 }
 
