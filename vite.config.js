@@ -6,7 +6,7 @@ import { cpSync } from 'node:fs'
 const copyStatic = {
   name: 'copy-static',
   closeBundle() {
-    for (const dir of ['work', 'logos']) cpSync(dir, `dist/${dir}`, { recursive: true })
+    for (const dir of ['work', 'logos', 'icons']) cpSync(dir, `dist/${dir}`, { recursive: true })
     cpSync('.nojekyll', 'dist/.nojekyll')
     cpSync('CNAME', 'dist/CNAME')
   },
