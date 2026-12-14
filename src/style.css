@@ -136,13 +136,14 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .about { margin-top: 44px; display: flex; flex-wrap: wrap; gap: 56px }
 .story { flex: 1 1 500px; display: flex; flex-direction: column; gap: 16px; color: var(--body) }
 .side { flex: 1 1 400px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px }
-.route { position: relative; flex: 1 1 230px; padding-left: 24px }
-.route::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--ac); transform: scaleY(0); transform-origin: top; transition: transform 1.4s cubic-bezier(.6,0,.2,1) }
-.route ol { list-style: none; padding: 0 }
-.route li { position: relative; padding-bottom: 20px; font-size: 15px; opacity: 0; transform: translateX(-10px); transition: opacity .5s, transform .5s; transition-delay: calc(.25s + var(--i) * .18s) }
-.route li::before { content: ''; position: absolute; left: -31px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ac) }
-.route b { display: block; font-size: 13px; font-weight: 600; color: var(--mute) }
-.route.on::before { transform: scaleY(1) } .route.on li { opacity: 1; transform: none }
+.route { flex: 1 1 300px; min-width: 0 }
+.route ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line2) }
+.route li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line2) }
+.route .yr { font: 400 19px/1.3 var(--display); color: var(--mute); font-variant-numeric: tabular-nums }
+.route .rl { display: grid; gap: 2px; font-size: 14px; line-height: 1.45; color: var(--body) }
+.route .rl b { font-size: 15px; font-weight: 600; color: var(--fg) }
+.route .rl i { margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: var(--ac); color: #fff; font: 600 11px/1.4 var(--text); letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px }
+.route .now .yr { color: var(--ac) }
 .polaroid { position: relative; flex: 0 0 196px; margin-top: 8px; background: var(--paper); padding: 10px 10px 36px; box-shadow: 0 14px 30px rgba(20,22,28,.14); rotate: 2deg }
 .polaroid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover }
 .polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 10px; text-align: center; font-size: 12px; color: var(--mute) }
@@ -213,8 +214,7 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
   .name { font-size: 15px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .route::before, .route li, .case-fig img, .btn { transition: none !important }
-  .route::before { transform: none } .route li { opacity: 1; transform: none }
+  .case-fig img, .btn { transition: none !important }
 }
 @media (max-width: 560px) {
   .reach > div { grid-template-columns: 1fr; gap: 6px }

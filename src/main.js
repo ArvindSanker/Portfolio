@@ -1,5 +1,5 @@
 (function () {
-  var IMG = { me: 'work/art/arvind-illustrated.webp', w1: 'work/gcms-cover.webp', w2: 'work/checkout-cover.webp' }
+  var IMG = { me: 'work/arvind-portrait.webp', w1: 'work/gcms-cover.webp', w2: 'work/checkout-cover.webp' }
   var ART = 'work/art/'
   var RESUME = 'work/arvind-sanker-resume.pdf'
   var EMAIL = 'arvindsanker11@gmail.com'
@@ -37,7 +37,8 @@
     ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
     ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']]
   ]
-  var ROUTE = [['2015–18 · Coimbatore', 'MCA, Kumaraguru College of Technology'], ['2018 · Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2019 · Simplilearn', 'Senior graphic and motion designer'], ['2021 · Razorpay', 'Senior communication designer, promoted in 2022'], ['2023 · Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2026 · Equiti Group', 'Senior product designer']]
+  // career, newest first: [year, where, role]
+  var ROUTE = [['2026', 'Equiti Group', 'Senior product designer'], ['2023', 'Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2021', 'Razorpay', 'Senior communication designer, promoted in 2022'], ['2019', 'Simplilearn', 'Senior graphic and motion designer'], ['2018', 'Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2015–18', 'Kumaraguru College, Coimbatore', 'Master of Computer Applications']]
   var H = [
     ['hob-kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
     ['hob-pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
@@ -91,7 +92,7 @@
       '<p>I finished my MCA in Coimbatore and started as a graphic designer at Orita Sinclair in Bengaluru in 2018, then moved to Simplilearn. Those years kept me busy with brand, print, motion graphics and the odd hand-coded web page, and taught me to make things read clearly.</p>' +
       '<p>In 2021 I joined Razorpay and stayed for five years, working my way from how the products were communicated into the products themselves, with nine months as a Designer in Residence at 10kDesigners along the way.</p>' +
       '<p>I\'m at Equiti Group now.</p></div>' +
-      '<div class="side"><div class="route" id="route"><ol aria-label="Career">' + ROUTE.map(function (r, i) { return '<li style="--i:' + i + '"><b>' + r[0] + '</b>' + r[1] + '</li>' }).join('') + '</ol></div>' +
+      '<div class="side"><div class="route" id="route"><p class="lbl">Career</p><ol aria-label="Career">' + ROUTE.map(function (r, i) { return '<li data-reveal' + (i ? '' : ' class="now"') + '><span class="yr">' + r[0] + '</span><span class="rl"><b>' + r[1] + (i ? '' : ' <i>Now</i>') + '</b>' + r[2] + '</span></li>' }).join('') + '</ol></div>' +
       '<figure class="polaroid"><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div></div></section>' +
     '<section class="band" id="off" aria-labelledby="off-h"><div class="wrap">' + lbl('Off the clock') + '<h2 id="off-h" class="sm">When I\'m not designing</h2><ul class="hob">' +
       H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +
@@ -116,14 +117,12 @@
     var links = $$('[data-nav]', top), cur = ''
     var navIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var id = { off: 'about', now: '', 'hello-sec': '' }[e.target.id]; if (id === undefined) id = e.target.id; if (id === cur) return; cur = id; links.forEach(function (l) { var on = l.getAttribute('data-nav') === id; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current') }) }) }, { rootMargin: '-40% 0px -55% 0px' })
     $$('#hello-sec, #now, #work, #about, #off, #contact').forEach(function (s) { navIO.observe(s) })
-    var route = $('#route')
-    new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { route.classList.add('on'); o.disconnect() } }, { threshold: .3 }).observe(route)
     if (!calm) {
       document.documentElement.classList.add('rv')
       var revIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target) } }) }, { rootMargin: '0px 0px -8% 0px', threshold: .12 })
       $$('[data-reveal]').forEach(function (el) { revIO.observe(el) })
     }
-  } else $('#route').classList.add('on')
+  }
   document.addEventListener('click', function (e) {
     var c = e.target.closest('[data-copy]'); if (!c) return
     var s = $('small', c), done = function (m) { s.textContent = m; setTimeout(function () { s.textContent = COPY }, 2000) }
