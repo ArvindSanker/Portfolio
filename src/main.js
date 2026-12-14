@@ -153,40 +153,43 @@
     }) })
   }
 
-  // The metro follows the viaduct: down from behind the trees, round the far bend, then towards you.
-  // It is drawn as thin vertical strips along the traced rails, so the cars bend with the curve and grow with perspective.
+  // The metro comes round the far bend of the viaduct and runs towards you.
+  // A three-quarter view of the train is placed with its front wheels on the traced rails and its rear wheels further back on them,
+  // so it turns and grows with the track's perspective.
   function initMetro(scene) {
     var cv = $('.metro', scene), ctx = cv.getContext('2d'), img = new Image()
-    img.src = ART + 'metro.webp'
-    // rails traced from the artwork, in plate pixels: x, y, track gauge in px
-    var V = [[1480, 450, 2.2], [1442, 455, 2.4], [1412, 457, 2.5], [1390, 460, 2.6], [1377, 465, 2.7], [1374, 471, 2.8], [1380, 476, 2.9], [1405, 480, 3], [1440, 485, 3.1], [1480, 493, 3.2], [1520, 501, 3.3], [1560, 511, 3.4], [1620, 529, 4.2], [1680, 547, 5], [1740, 561, 5.8], [1792, 572, 6.7], [1900, 596, 8.4]]
-    var OX = 1300, OY = 400, S = 2, pts = []
-    function cr(a, b, c, d, u) { return .5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u) }
+    img.src = ART + 'metro-3q.webp'
+    // rails in plate pixels: x, y, gauge. Before the bend the line runs on behind the trees (hidden by the clip).
+    var V = [[1180, 444, 2.3], [1300, 463, 2.6], [1380, 476, 2.9], [1405, 480, 3], [1440, 485, 3.1], [1480, 493, 3.2], [1520, 501, 3.3], [1560, 511, 3.4], [1620, 529, 4.2], [1680, 547, 5], [1740, 561, 5.8], [1792, 572, 6.7], [1900, 596, 8.4], [2100, 642, 11]]
+    var OX = 1300, OY = 400, S = 2, CLIP = 1376
+    // sprite anchors: front wheels and rear wheels, in sprite pixels
+    var FX = 868, FY = 244, RX = 40, RY = 116, CH = Math.hypot(FX - RX, FY - RY), CA = Math.atan2(FY - RY, FX - RX), SIZE = 30
+    var pts = [], R = [0]
     for (var i = 0; i < V.length - 1; i++) {
-      var a = V[Math.max(i - 1, 0)], b = V[i], c = V[i + 1], d = V[Math.min(i + 2, V.length - 1)]
-      var n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) * 1.5)
-      for (var k = 0; k < n; k++) { var u = k / n; pts.push([cr(a[0], b[0], c[0], d[0], u), cr(a[1], b[1], c[1], d[1], u), b[2] + (c[2] - b[2]) * u]) }
+      var b = V[i], c = V[i + 1], n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]))
+      for (var k = 0; k < n; k++) { var u = k / n; pts.push([b[0] + (c[0] - b[0]) * u, b[1] + (c[1] - b[1]) * u, b[2] + (c[2] - b[2]) * u]) }
     }
-    // distance along the track in gauges, so the train moves at a steady real speed
-    var R = [0]
-    for (i = 1; i < pts.length; i++) R.push(R[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / pts[i][2])
-    var END = R[R.length - 1], K = 35, LEN = 900 / K, SPEED = 11, CYCLE = (END + LEN) / SPEED + 7
-    function draw(head) {
+    for (i = 1; i < pts.length; i++) R.push(R[i - 1] + 1 / pts[i][2])
+    var START = 0; while (pts[START][0] < 1384) START++
+    var END = pts.length - 1, SPEED = 9, CYCLE = (R[END] - R[START]) / SPEED + 6
+    function draw(rh) {
       ctx.clearRect(0, 0, cv.width, cv.height)
-      for (var i = 0; i < pts.length - 1; i++) {
-        var u = (head - R[i]) * K; if (u < 0 || u > 900) continue
-        var p = pts[i], q = pts[i + 1], g = p[2], h = g * 3.3, du = Math.max((R[i + 1] - R[i]) * K, .5)
-        var x0 = (Math.min(p[0], q[0]) - OX) * S, w = Math.abs(q[0] - p[0]) * S + 1.2
-        ctx.globalAlpha = Math.min(1, R[i] / 5)
-        ctx.drawImage(img, Math.min(u, 900 - du), 0, du, 113, x0, (p[1] + g * .55 - h - OY) * S, w, h * S)
-      }
-      ctx.globalAlpha = 1
+      var h = START; while (h < END && R[h] < rh) h++
+      var H = pts[h], want = SIZE * H[2], t = h
+      while (t > 0 && Math.hypot(H[0] - pts[t][0], H[1] - pts[t][1]) < want) t--
+      var T = pts[t], d = Math.hypot(H[0] - T[0], H[1] - T[1]), sc = d / CH, ang = Math.atan2(H[1] - T[1], H[0] - T[0]) - CA
+      ctx.save()
+      ctx.beginPath(); ctx.rect((CLIP - OX) * S, 0, cv.width, cv.height); ctx.clip()
+      ctx.translate((H[0] - OX) * S, (H[1] + H[2] * .5 - OY) * S); ctx.rotate(ang); ctx.scale(sc * S, sc * S)
+      ctx.drawImage(img, -FX, -FY)
+      ctx.restore()
     }
     loaded(img, function () {
-      if (calm) { draw(END * .62); return }
-      whileVisible(scene, function (t) { var c = t % CYCLE; draw(Math.min(c * SPEED, END + LEN)) })
+      if (calm) { draw(R[START] + (R[END] - R[START]) * .45); return }
+      whileVisible(scene, function (t) { draw(R[START] + (t % CYCLE) * SPEED) })
     })
   }
+
   // Say hello: a lake at dusk you can play with. Ripples follow the pointer; tapping a tree drops petals or leaves.
   function initLake() {
     var box = $('#lake'); if (!box) return
