@@ -59,10 +59,10 @@
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
         '<img class="pl" src="' + ART + 'hero-plate.webp" width="1792" height="768" alt="" fetchpriority="high">' +
-        '<div class="sky"><i class="cl c1"><img src="' + ART + 'cloud-1.webp" alt=""></i><i class="cl c2"><img src="' + ART + 'cloud-2.webp" alt=""></i><i class="cl c3"><img src="' + ART + 'cloud-3.webp" alt=""></i></div>' +
+        '<div class="sky">' + [['c1', 1], ['c2', 2], ['c3', 1], ['c4', 2], ['c5', 3]].map(function (c) { return '<i class="cl ' + c[0] + '"><img src="' + ART + 'cloud-' + c[1] + '.webp" alt=""></i>' }).join('') + '</div>' +
         '<canvas class="water" width="1190" height="281"></canvas>' +
         '<div class="bridge"><img class="train" src="' + ART + 'train.webp" alt=""></div>' +
-        '<div class="track"><i class="metro"><img src="' + ART + 'metro.webp" alt=""></i></div>' +
+        '<canvas class="metro" width="984" height="480"></canvas>' +
       '</div></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
@@ -125,6 +125,7 @@
   // Hero: the train, metro and clouds move with CSS; the river shimmers on a canvas.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
+    initMetro(scene)
     if (calm) { scene.classList.add('still'); return }
     new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
     var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
@@ -152,6 +153,40 @@
     }) })
   }
 
+  // The metro follows the viaduct: down from behind the trees, round the far bend, then towards you.
+  // It is drawn as thin vertical strips along the traced rails, so the cars bend with the curve and grow with perspective.
+  function initMetro(scene) {
+    var cv = $('.metro', scene), ctx = cv.getContext('2d'), img = new Image()
+    img.src = ART + 'metro.webp'
+    // rails traced from the artwork, in plate pixels: x, y, track gauge in px
+    var V = [[1480, 450, 2.2], [1442, 455, 2.4], [1412, 457, 2.5], [1390, 460, 2.6], [1377, 465, 2.7], [1374, 471, 2.8], [1380, 476, 2.9], [1405, 480, 3], [1440, 485, 3.1], [1480, 493, 3.2], [1520, 501, 3.3], [1560, 511, 3.4], [1620, 529, 4.2], [1680, 547, 5], [1740, 561, 5.8], [1792, 572, 6.7], [1900, 596, 8.4]]
+    var OX = 1300, OY = 400, S = 2, pts = []
+    function cr(a, b, c, d, u) { return .5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u) }
+    for (var i = 0; i < V.length - 1; i++) {
+      var a = V[Math.max(i - 1, 0)], b = V[i], c = V[i + 1], d = V[Math.min(i + 2, V.length - 1)]
+      var n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) * 1.5)
+      for (var k = 0; k < n; k++) { var u = k / n; pts.push([cr(a[0], b[0], c[0], d[0], u), cr(a[1], b[1], c[1], d[1], u), b[2] + (c[2] - b[2]) * u]) }
+    }
+    // distance along the track in gauges, so the train moves at a steady real speed
+    var R = [0]
+    for (i = 1; i < pts.length; i++) R.push(R[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / pts[i][2])
+    var END = R[R.length - 1], K = 35, LEN = 900 / K, SPEED = 11, CYCLE = (END + LEN) / SPEED + 7
+    function draw(head) {
+      ctx.clearRect(0, 0, cv.width, cv.height)
+      for (var i = 0; i < pts.length - 1; i++) {
+        var u = (head - R[i]) * K; if (u < 0 || u > 900) continue
+        var p = pts[i], q = pts[i + 1], g = p[2], h = g * 3.3, du = Math.max((R[i + 1] - R[i]) * K, .5)
+        var x0 = (Math.min(p[0], q[0]) - OX) * S, w = Math.abs(q[0] - p[0]) * S + 1.2
+        ctx.globalAlpha = Math.min(1, R[i] / 5)
+        ctx.drawImage(img, Math.min(u, 900 - du), 0, du, 113, x0, (p[1] + g * .55 - h - OY) * S, w, h * S)
+      }
+      ctx.globalAlpha = 1
+    }
+    loaded(img, function () {
+      if (calm) { draw(END * .62); return }
+      whileVisible(scene, function (t) { var c = t % CYCLE; draw(Math.min(c * SPEED, END + LEN)) })
+    })
+  }
   // Say hello: a lake at dusk you can play with. Ripples follow the pointer; tapping a tree drops petals or leaves.
   function initLake() {
     var box = $('#lake'); if (!box) return

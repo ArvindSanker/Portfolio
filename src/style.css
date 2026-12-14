@@ -48,12 +48,12 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 @media (hover: hover) and (pointer: fine) { .top nav a:hover { color: var(--fg) } .top nav .pill:hover { color: var(--ac); border-color: var(--ac) } }
 
 /* hero: the line, then the three cities underneath it, never behind it */
-.hero-t { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 40px }
+.hero-t { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 40px; text-align: center }
 .kicker { margin-bottom: 22px; font-size: 15px; color: var(--mute) } .kicker b { color: var(--fg); font-weight: 600 }
-.hero h1 { max-width: 21ch; font: 400 clamp(40px, 5.4vw, 74px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: pretty }
+.hero h1 { max-width: 21ch; margin-inline: auto; font: 400 clamp(40px, 5.4vw, 74px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: pretty }
 .hero h1 em { color: var(--mute) }
-.hero .lede { margin-top: 22px; max-width: 34em; color: var(--body); font-size: 19px }
-.ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px }
+.hero .lede { margin: 22px auto 0; max-width: 34em; color: var(--body); font-size: 19px }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px }
 .scene { position: relative; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%) }
 .plate { position: relative; width: max(100%, 880px); left: 50%; translate: -50% 0; aspect-ratio: 1792 / 768 }
 .plate > * { position: absolute }
@@ -61,12 +61,21 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 /* clouds drift across the sky and pass behind the temple tower and the hills */
 .sky { inset: 0; -webkit-mask: url(../work/art/hero-sky.png) 0 0 / 100% 100% no-repeat; mask: url(../work/art/hero-sky.png) 0 0 / 100% 100% no-repeat; pointer-events: none }
 .cl { position: absolute; left: -30%; display: block; animation: drift var(--t) linear infinite; animation-delay: var(--dl) }
-.cl img { width: 100%; animation: breathe 11s ease-in-out infinite alternate; transform-origin: 50% 80% }
-.c1 { top: 2%; width: 23%; --t: 95s; --dl: -38s }
-.c2 { top: 9%; width: 15%; --t: 70s; --dl: -12s } .c2 img { animation-duration: 8s }
-.c3 { top: 4%; width: 9%; --t: 120s; --dl: -85s; opacity: .85 } .c3 img { animation-duration: 14s }
+.cl img { width: 100% }
+.c1 { top: 9.5%; width: 22%; --t: 46s; --dl: -10s; --a: 20%; --b: 46% }
+.c2 { top: 19%; width: 17%; --t: 38s; --dl: -27s; --a: 50%; --b: 26% }
+.c3 { top: 10%; width: 20%; --t: 58s; --dl: -40s; --a: 30%; --b: 50% }
+.c4 { top: 25%; width: 13%; --t: 32s; --dl: -5s; --a: 44%; --b: 58% }
+.c1, .c2, .c3, .c4 { animation-name: mist }
+.c5 { top: 6%; width: 8%; --t: 190s; --dl: -95s; opacity: .8 }
+/* low cloud forms in the valley, drifts, then thins away, like a timelapse */
+@keyframes mist { 0% { left: var(--a); opacity: 0 } 18% { opacity: .88 } 78% { opacity: .88 } 100% { left: var(--b); opacity: 0 } }
 @keyframes drift { to { left: 110% } }
-@keyframes breathe { from { transform: scale(.94, .92); opacity: .82 } to { transform: scale(1.06, 1.04); opacity: 1 } }
+/* low clouds are flattened banks that slowly swell and thin as they cross */
+.cl img { animation: breathe 13s ease-in-out infinite alternate; transform-origin: 50% 100% }
+.c1 img, .c2 img, .c3 img, .c4 img { --sy: .46 }
+.c2 img { animation-duration: 10s } .c3 img { animation-duration: 16s } .c4 img { animation-duration: 9s }
+@keyframes breathe { from { transform: scale(.95, calc(var(--sy, 1) * .9)); opacity: .75 } to { transform: scale(1.06, calc(var(--sy, 1) * 1.08)); opacity: 1 } }
 /* the river: a canvas copy of the water that shimmers */
 .water { left: 0; top: 63.41%; width: 66.41%; height: 36.59%; opacity: 0; transition: opacity 1s }
 .scene.live .water { opacity: 1 }
@@ -74,22 +83,13 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .bridge { left: 38.3%; top: 48.6%; width: 26.2%; height: 4%; overflow: hidden }
 .train { position: absolute; bottom: 0; left: 100%; width: 64%; animation: train 30s linear infinite }
 @keyframes train { 0% { left: 100% } 72% { left: -66% } 100% { left: -66% } }
-/* the metro comes out of the city along the viaduct and leaves the frame, growing as it nears */
-.track { inset: 0; overflow: hidden; pointer-events: none }
-.metro { position: absolute; width: 0; height: 0; animation: metro 20s cubic-bezier(.45,.05,.75,.95) infinite }
-.metro img { position: absolute; right: 0; bottom: 0; width: 14.5vw; max-width: none; min-width: 128px }
-@keyframes metro {
-  0% { left: 76%; top: 60.2%; transform: rotate(9deg) scale(.28); opacity: 0 }
-  6% { opacity: 1 }
-  25% { left: 79.6%; top: 62.2%; transform: rotate(15deg) scale(.42) }
-  55% { left: 88%; top: 67.8%; transform: rotate(19deg) scale(.72) }
-  80% { left: 95.5%; top: 74.6%; transform: rotate(21deg) scale(1) ; opacity: 1 }
-  100% { left: 106%; top: 85%; transform: rotate(22deg) scale(1.3); opacity: 1 }
-}
+/* the metro is drawn on a canvas over the viaduct (see initMetro) */
+.metro { left: 72.545%; top: 52.083%; width: 27.455%; height: 31.25%; pointer-events: none }
 .scene.paused * { animation-play-state: paused }
-.scene.still .cl, .scene.still .cl img, .scene.still .train, .scene.still .metro { animation: none }
-.scene.still .c1 { left: 6% } .scene.still .c2 { left: 44% } .scene.still .c3 { left: 70% }
-.scene.still .train { left: 18% } .scene.still .metro { left: 88%; top: 67.8%; transform: rotate(19deg) scale(.72) }
+.scene.still .cl, .scene.still .cl img, .scene.still .train { animation: none }
+.scene.still .cl img { transform: scaleY(var(--sy, 1)) }
+.scene.still .c1 { left: 36% } .scene.still .c2 { left: 52% } .scene.still .c3 { left: 24% } .scene.still .c4 { left: 66% } .scene.still .c5 { left: 72% }
+.scene.still .train { left: 18% }
 
 /* white bands: Now and Off the clock */
 .band { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
