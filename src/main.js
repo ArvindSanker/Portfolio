@@ -25,6 +25,12 @@
     ['Thinks', [['Equiti\'s design system', 'Built from scratch: 15+ components, now used by the whole design team.'], ['Systems over screens', 'Program-based ordering and split payment both replaced workarounds with a model.'], ['Trained for both sides', 'A Master of Computer Applications and a diploma in interaction design.']]],
     ['Mentors', [['At Equiti', 'Lead design across 3 modules and guide a designer.'], ['10kDesigners', 'Designer in Residence for nine months.'], ['Recognised at Razorpay', 'Game Changer and Rookie MVP awards.']]]
   ]
+  // skills, word for word from the résumé
+  var SKILLS = [
+    ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
+    ['Tools', ['Figma', 'HTML and CSS', 'Jira']],
+    ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']]
+  ]
   var ROUTE = [['2015–18 · Coimbatore', 'MCA, Kumaraguru College of Technology'], ['2018 · Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2019 · Simplilearn', 'Senior graphic and motion designer'], ['2021 · Razorpay', 'Senior communication designer, promoted in 2022'], ['2023 · Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2026 · Equiti Group', 'Senior product designer']]
   var H = [
     ['hob-kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
@@ -37,6 +43,8 @@
   var MARK = '<svg class="mark" aria-hidden="true" viewBox="0 0 64 64"><rect fill="#fff" stroke="#14161c" x="1" y="1" width="62" height="62" rx="14" stroke-width="2"/><path fill="#14161c" transform="translate(10.79 46.36) scale(0.0304 -0.0304)" d="M632.89892578125 110.36639404296875V125.032958984375L619.9323120117188 123.99951171875V725.66650390625Q619.9323120117188 805.099853515625 583.5657043457031 847.5831909179688Q547.1990966796875 890.0665283203125 479.13250732421875 890.0665283203125Q410.4658203125 890.0665283203125 376.16583251953125 859.1331481933594Q341.8658447265625 828.1997680664062 341.8658447265625 788.1997680664062V708.66650390625Q341.8658447265625 658.3665771484375 308.0825500488281 628.64990234375Q274.29925537109375 598.9332275390625 217.26605224609375 598.9332275390625Q171.06622314453125 598.9332275390625 144.86627197265625 623.8665161132812Q118.66632080078125 648.7998046875 118.66632080078125 694.3997802734375Q118.66632080078125 751.766357421875 164.24957275390625 806.4829406738281Q209.83282470703125 861.1995239257812 298.2993469238281 896.7994689941406Q386.765869140625 932.3994140625 515.0989990234375 932.3994140625Q683.2655029296875 932.3994140625 765.5654296875 861.4328002929688Q847.8653564453125 790.4661865234375 847.8653564453125 666.8662109375V138.93292236328125Q847.8653564453125 105.19952392578125 860.2153625488281 89.76617431640625Q872.5653686523438 74.33282470703125 892.898681640625 74.33282470703125Q913.8319702148438 74.33282470703125 926.21533203125 85.33282470703125Q938.5986938476562 96.33282470703125 944.2653198242188 113.1329345703125Q947.4319458007812 118.23291015625 951.1985778808594 121.34954833984375Q954.9652099609375 124.4661865234375 960.198486328125 124.4661865234375Q967.4984130859375 124.4661865234375 970.8983764648438 119.34957885742188Q974.29833984375 114.23297119140625 974.29833984375 105.133056640625Q974.29833984375 80.16650390625 955.348388671875 50.8665771484375Q936.3984375 21.566650390625 897.3984985351562 0.300018310546875Q858.3985595703125 -20.96661376953125 797.73193359375 -20.96661376953125Q718.1320190429688 -20.96661376953125 675.5154724121094 14.199981689453125Q632.89892578125 49.3665771484375 632.89892578125 110.36639404296875ZM72.599609375 201.533203125Q72.599609375 315.83306884765625 171.69943237304688 387.3163146972656Q270.79925537109375 458.799560546875 460.8658447265625 458.799560546875Q527.1325073242188 458.799560546875 576.2824096679688 446.5828857421875Q625.4323120117188 434.3662109375 664.332275390625 415.59954833984375L650.932373046875 380.066650390625Q613.6323852539062 396.79998779296875 574.4823913574219 406.9333190917969Q535.3323974609375 417.066650390625 488.13238525390625 417.066650390625Q401.09912109375 417.066650390625 353.2158508300781 369.3999328613281Q305.33258056640625 321.73321533203125 305.33258056640625 237.866455078125Q305.33258056640625 155.69970703125 347.61590576171875 111.649658203125Q389.89923095703125 67.599609375 457.132568359375 67.599609375Q510.86578369140625 67.599609375 561.6156921386719 92.0828857421875Q612.3656005859375 116.566162109375 647.4321899414062 161.66607666015625L663.5654296875 130.59979248046875Q612.3655395507812 57.63323974609375 527.0490112304688 18.216644287109375Q441.73248291015625 -21.199951171875 344.9326171875 -21.199951171875Q223.8660888671875 -21.199951171875 148.23284912109375 40.333343505859375Q72.599609375 101.86663818359375 72.599609375 201.533203125Z"/><circle cx="46.9" cy="43" r="5" fill="#2b3fe0"/></svg>'
   var COPY = matchMedia('(hover: hover) and (pointer: fine)').matches ? 'Click to copy' : 'Tap to copy'
   var NAV = [['work', 'Work'], ['about', 'About'], ['contact', 'Contact']]
+  // the time in Bengaluru, e.g. "3:24 pm"
+  function bglr() { try { return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()).toLowerCase() } catch (e) { return 'daytime' } }
   function lbl(t) { return '<p class="lbl">' + t + '</p>' }
   function caseStudy(p, i) {
     return '<article class="case" data-reveal>' +
@@ -69,6 +77,8 @@
     '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
     '<section class="sec wrap" aria-labelledby="btm-h"><div class="proof">' + lbl('The proof behind the tagline') + '<h2 id="btm-h">Builds · thinks · mentors</h2><div class="proof-g">' +
       PROOF.map(function (p) { return '<div data-reveal><h3>' + p[0] + '</h3><ul>' + p[1].map(function (i) { return '<li><b>' + i[0] + '</b>' + i[1] + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></div></section>' +
+    '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + lbl('Skills') + '<h2 id="sk-h" data-reveal>What I work with</h2><div class="skills">' +
+      SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
       '<p>I\'m a designer who likes working out how something should work before deciding how it should look. I studied computer applications and interaction design side by side, which is probably why I can\'t look at a screen without asking what the system behind it is doing.</p>' +
       '<p>I finished my MCA in Coimbatore and started as a graphic designer at Orita Sinclair in Bengaluru in 2018, then moved to Simplilearn. Those years kept me busy with brand, print, motion graphics and the odd hand-coded web page, and taught me to make things read clearly.</p>' +
@@ -79,12 +89,16 @@
     '<section class="band" id="off" aria-labelledby="off-h"><div class="wrap">' + lbl('Off the clock') + '<h2 id="off-h" class="sm">When I\'m not designing</h2><ul class="hob">' +
       H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +
     '</main>' +
-    '<footer class="foot" id="contact" aria-labelledby="contact-h"><div class="wrap foot-in"><div>' + lbl('Contact') + '<h2 id="contact-h">Say hello.</h2></div>' +
-      '<div class="reach"><button class="mail" type="button" data-copy>' + EMAIL + '<small aria-live="polite">' + COPY + '</small></button>' +
-      (WA ? '<a class="wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>Message on WhatsApp' + I.out + '</a>' : '') +
-      '<p class="links">' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + I.out + '</a>' }).join('') + '</p></div></div>' +
-      '<div class="lake" id="lake"><div class="lake-in"><canvas class="lk" aria-hidden="true"></canvas><canvas class="lk-fx" aria-hidden="true"></canvas></div><p class="lake-hint">' + (matchMedia('(hover: hover)').matches ? 'Move over the water. Click a tree.' : 'Drag across the water. Tap a tree.') + '</p></div>' +
-      '<div class="foot-b"><div class="wrap"><span>© 2026 Arvind Sanker</span><span>Bengaluru</span></div></div></footer>'
+    '<footer class="foot" id="contact" aria-labelledby="contact-h"><div class="wrap foot-in">' +
+      '<div class="foot-h">' + lbl('Contact') + '<h2 id="contact-h">Say hello.</h2><p class="foot-note">Email reaches me fastest. I\'m in Bengaluru, where it\'s <span id="clock">' + bglr() + '</span> right now.</p></div>' +
+      '<dl class="reach">' +
+        '<div><dt>Email</dt><dd><button class="mail" type="button" data-copy>' + EMAIL + '<small aria-live="polite">' + COPY + '</small></button></dd></div>' +
+        (WA ? '<div><dt>WhatsApp</dt><dd><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>Send a message</a></dd></div>' : '') +
+        '<div><dt>Elsewhere</dt><dd class="links">' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + '</a>' }).join('<span aria-hidden="true">·</span>') + '</dd></div>' +
+      '</dl></div>' +
+      '<div class="lake" id="lake"><div class="lake-in"><canvas class="lk" aria-hidden="true"></canvas><canvas class="lk-fx" aria-hidden="true"></canvas></div></div>' +
+      '<p class="wrap lake-cap"><i>A Bengaluru lake at dusk.</i> ' + (matchMedia('(hover: hover)').matches ? 'Move over the water, or click a tree.' : 'Drag across the water, or tap a tree.') + '</p>' +
+      '<div class="foot-b"><div class="wrap"><span>© 2026 Arvind Sanker</span><a href="#hello-sec">Back to top ↑</a></div></div></footer>'
 
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   // Header gets a hairline once the page moves.
@@ -109,6 +123,7 @@
     try { navigator.clipboard.writeText(EMAIL).then(function () { done('Copied') }, function () { done('Press and hold to copy') }) } catch (err) { done('Press and hold to copy') }
   })
   initScene(); initLake()
+  setInterval(function () { var c = $('#clock'); if (c) c.textContent = bglr() }, 30000)
 
   // Run a frame loop only while its element is on screen and the tab is visible.
   function whileVisible(el, tick) {

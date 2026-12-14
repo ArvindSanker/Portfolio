@@ -159,23 +159,36 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .hob p:last-child { font-size: 15px; color: var(--body) }
 
 /* contact */
-.foot-in { padding-top: 112px; padding-bottom: 80px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 40px 72px }
-.foot-in > div:first-child { flex: 1 1 480px }
+/* skills: three plain columns, the résumé's words */
+.skills { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 56px }
+.skills h3 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--fg); font: 600 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--fg) }
+.skills ul { list-style: none; margin: 0; padding: 0 }
+.skills li { padding: 9px 0; border-bottom: 1px solid var(--line); font: 400 21px/1.3 var(--display); color: var(--fg) }
+
+/* contact: a letterhead, not a set of buttons */
+.foot-in { padding-top: 112px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 72px; align-items: end }
+@media (max-width: 860px) { .foot-in { grid-template-columns: 1fr; padding-top: 88px } }
 .foot h2 { font-size: clamp(48px, 6.4vw, 92px); line-height: 1; letter-spacing: -.02em }
-.reach { flex: 0 1 440px; display: flex; flex-direction: column; gap: 14px }
-.mail, .wa { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 18px 22px; border-radius: var(--r); font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s }
-.mail { border: 1.5px solid var(--fg); background: var(--paper); font-size: clamp(17px, 1.8vw, 20px); text-align: left; overflow-wrap: anywhere }
-.mail small { font-size: 13px; font-weight: 500; color: var(--ac) }
-.wa { border: 1.5px solid var(--line2) }
-.links { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px 24px; font-weight: 600; font-size: 15px }
-.links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px }
-@media (hover: hover) and (pointer: fine) { .mail:hover, .wa:hover { border-color: var(--ac); color: var(--ac) } .links a:hover { color: var(--ac) } }
+.foot-note { margin-top: 20px; max-width: 30em; color: var(--body); font-size: 17px }
+.foot-note span { font-variant-numeric: tabular-nums; color: var(--fg) }
+.reach { margin: 0; border-top: 1px solid var(--fg) }
+.reach > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 16px 0; border-bottom: 1px solid var(--line2) }
+.reach dt { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--mute) }
+.reach dd { margin: 0; font: 400 clamp(19px, 1.9vw, 24px)/1.3 var(--display) }
+.reach a, .mail { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line2); transition: color .2s, text-decoration-color .2s }
+.mail { all: unset; cursor: pointer; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font: inherit; overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; text-decoration-color: var(--line2) }
+.mail:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px }
+.mail small { font: 500 13px/1 var(--text); color: var(--ac); text-decoration: none }
+.links { display: flex; flex-wrap: wrap; gap: 4px 12px }
+.links span { color: var(--mute) }
+@media (hover: hover) and (pointer: fine) { .reach a:hover, .mail:hover { color: var(--ac); text-decoration-color: currentColor } }
 .lake { position: relative; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 18%); mask: linear-gradient(transparent, #000 18%); touch-action: pan-y; -webkit-user-select: none; user-select: none }
 .lake-in { position: relative; width: max(100%, 620px); left: 50%; translate: -50% 0; aspect-ratio: 1792 / 768; background: url(../work/art/lake.webp) 0 0 / 100% 100% }
 .lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair }
-.lake-hint { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; padding: 6px 14px; border-radius: 999px; background: rgba(20,22,28,.55); color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; pointer-events: none }
-@media (prefers-reduced-motion: reduce) { .lake-hint { display: none } .lake canvas { cursor: auto } }
+@media (prefers-reduced-motion: reduce) { .lake-cap { display: none } .lake canvas { cursor: auto } }
+.lake-cap { padding-top: 14px; padding-bottom: 28px; font-size: 14px; color: var(--mute) } .lake-cap i { font: italic 400 16px var(--display); color: var(--body) }
 .foot-b { border-top: 1px solid var(--line) }
+.foot-b a { color: var(--mute); text-decoration: none } .foot-b a:hover { color: var(--fg) }
 .foot-b .wrap { padding-top: 20px; padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--mute) }
 
 /* each block settles in once as it arrives */
@@ -193,4 +206,12 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 @media (prefers-reduced-motion: reduce) {
   .route::before, .route li, .case-fig img, .btn { transition: none !important }
   .route::before { transform: none } .route li { opacity: 1; transform: none }
+}
+@media (max-width: 560px) {
+  .reach > div { grid-template-columns: 1fr; gap: 6px }
+  .reach dd { font-size: 20px }
+  .skills { gap: 28px }
+  .skills ul { padding-top: 10px; display: flex; flex-wrap: wrap; gap: 2px 0 }
+  .skills li { padding: 0; border: 0; font-size: 19px; line-height: 1.5 }
+  .skills li:not(:last-child)::after { content: '·'; margin: 0 .45em; color: var(--mute) }
 }
