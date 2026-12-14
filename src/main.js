@@ -51,11 +51,6 @@
   var NAV = [['work', 'Work'], ['about', 'About'], ['contact', 'Contact']]
   // the time in Bengaluru, e.g. "3:24 pm"
   function bglr() { try { return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()).toLowerCase() } catch (e) { return 'daytime' } }
-  function greet() {
-    var h = 12
-    try { h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }).format(new Date()) % 24 } catch (e) {}
-    return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
-  }
   function lbl(t) { return '<p class="lbl">' + t + '</p>' }
   function caseStudy(p, i) {
     return '<article class="case" data-reveal>' +
@@ -71,7 +66,6 @@
       '<a class="pill" href="' + RESUME + '"' + EXT + '>Résumé</a></nav></div></header>' +
     '<main>' +
     '<section class="hero" id="hello-sec" aria-label="Introduction"><div class="wrap hero-t">' +
-      '<p class="hi"><b id="greet">' + greet() + '</b> from Bengaluru</p>' +
       '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em>, <em>builds with AI</em> and <em>mentors designers</em>.</h1>' +
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +
@@ -136,7 +130,7 @@
     try { navigator.clipboard.writeText(EMAIL).then(function () { done('Copied') }, function () { done('Press and hold to copy') }) } catch (err) { done('Press and hold to copy') }
   })
   initScene(); initLake()
-  setInterval(function () { var c = $('#clock'); if (c) c.textContent = bglr(); var g = $('#greet'); if (g) g.textContent = greet() }, 30000)
+  setInterval(function () { var c = $('#clock'); if (c) c.textContent = bglr() }, 30000)
 
   // Run a frame loop only while its element is on screen and the tab is visible.
   function whileVisible(el, tick) {

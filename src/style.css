@@ -51,7 +51,6 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 /* the whole first fold fits the screen: text on top, the panorama fills whatever height is left */
 .hero { display: flex; flex-direction: column; min-height: calc(100svh - 73px) }
 .hero-t { flex: none; width: 100%; padding-top: clamp(32px, min(7vw, 8svh), 96px); padding-bottom: clamp(20px, 4svh, 40px); text-align: center }
-.hero .hi { margin: 0 0 clamp(12px, 2svh, 20px); font-size: 15px; color: var(--mute) } .hero .hi b { font-weight: 600; color: var(--ac) }
 .hero h1 { max-width: 23ch; margin-inline: auto; font: 700 clamp(30px, min(4.6vw, 5.6svh), 66px)/1.06 var(--text); letter-spacing: -.035em; text-wrap: balance }
 .hero h1 em { font: italic 400 1.1em/1 var(--display); letter-spacing: -.02em; color: var(--fg) }
 .hero .lede { margin: clamp(14px, 2.4svh, 22px) auto 0; max-width: 34em; color: var(--body); font-size: 19px }
