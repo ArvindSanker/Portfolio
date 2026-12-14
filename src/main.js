@@ -49,9 +49,8 @@
   function caseStudy(p, i) {
     return '<article class="case" data-reveal>' +
       '<a class="case-fig" href="' + p.url + '"' + EXT + ' aria-label="Open the ' + p.name + ' case study (opens in a new tab)"><img src="' + IMG[p.img] + '" alt="' + p.alt + '" width="1600" height="1000" loading="lazy"></a>' +
-      '<div class="case-t"><p class="meta">' + p.meta + '</p><h3>' + p.title + '</h3>' +
-      '<p class="stat"><b>' + p.out + '</b><span>' + p.outl + '</span></p><p class="sum">' + p.sum + '</p>' +
-      '<a class="btn" href="' + p.url + '"' + EXT + '><span>Read the case study</span>' + I.out + '</a></div></article>'
+      '<div class="case-t"><h3>' + p.title + '</h3><p class="sum">' + p.sum + '</p>' +
+      '<a class="case-go" href="' + p.url + '"' + EXT + '>View case study <span aria-hidden="true">→</span></a></div></article>'
   }
 
   $('#app').innerHTML =

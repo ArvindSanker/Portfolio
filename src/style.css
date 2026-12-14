@@ -115,14 +115,12 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .case-fig img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1) }
 @media (hover: hover) and (pointer: fine) { .case-fig:hover img { transform: scale(1.02) } }
 .case-t { padding-top: 22px; display: flex; flex-direction: column; flex: 1 }
-.case .meta { margin-bottom: 8px; color: var(--mute); font-size: 14px; font-weight: 500 }
 .case h3 { font: 400 clamp(24px, 2vw, 28px)/1.18 var(--display); text-wrap: balance }
-.stat { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px }
-.stat b { font: 500 40px/1 var(--display); color: var(--ac); font-variant-numeric: tabular-nums }
-.stat span { color: var(--body); font-size: 15px }
 .sum { margin-top: 12px; color: var(--body); font-size: 16px }
-.case .btn { align-self: flex-start; margin-top: auto; min-height: 46px; padding: 0 20px; font-size: 15px }
-.case .sum { margin-bottom: 22px }
+.case .sum { margin-bottom: 18px }
+.case-go { align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg); font-size: 15px; font-weight: 600; text-decoration: none }
+.case-go span { transition: transform .25s var(--ease) }
+@media (hover: hover) and (pointer: fine) { .case-go:hover { color: var(--ac) } .case-go:hover span { transform: translateX(3px) } }
 
 /* the proof behind the tagline */
 .proof { padding: clamp(32px, 4vw, 56px); border-radius: var(--r); background: var(--fg); color: #eceae4 }
