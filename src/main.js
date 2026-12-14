@@ -53,7 +53,6 @@
       '<a class="pill" href="' + RESUME + '"' + EXT + '>Résumé</a></nav></div></header>' +
     '<main>' +
     '<section class="hero" id="hello-sec" aria-label="Introduction"><div class="wrap hero-t">' +
-      '<p class="kicker"><b>Arvind Sanker</b> · builds · thinks · mentors</p>' +
       '<h1>Senior product designer at Equiti. <em>Five years at Razorpay.</em></h1>' +
       '<p class="lede">I build my own AI tools, think in systems and mentor other designers. Bengaluru.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +

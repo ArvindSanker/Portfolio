@@ -49,7 +49,6 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 
 /* hero: the line, then the three cities underneath it, never behind it */
 .hero-t { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 40px; text-align: center }
-.kicker { margin-bottom: 22px; font-size: 15px; color: var(--mute) } .kicker b { color: var(--fg); font-weight: 600 }
 .hero h1 { max-width: 21ch; margin-inline: auto; font: 400 clamp(40px, 5.4vw, 74px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: pretty }
 .hero h1 em { color: var(--mute) }
 .hero .lede { margin: 22px auto 0; max-width: 34em; color: var(--body); font-size: 19px }
