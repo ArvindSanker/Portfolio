@@ -37,8 +37,8 @@
     ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
     ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']]
   ]
-  // career, newest first: [year, where, role]
-  var ROUTE = [['2026', 'Equiti Group', 'Senior product designer'], ['2023', 'Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2021', 'Razorpay', 'Senior communication designer, promoted in 2022'], ['2019', 'Simplilearn', 'Senior graphic and motion designer'], ['2018', 'Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2015–18', 'Kumaraguru College, Coimbatore', 'Master of Computer Applications']]
+  // career as a metro line, oldest stop first: [year, where, role]
+  var ROUTE = [['2015–18', 'Kumaraguru College', 'Master of Computer Applications'], ['2018', 'Orita Sinclair', 'Graphic designer, diploma in interaction design'], ['2019', 'Simplilearn', 'Senior graphic and motion designer'], ['2021', 'Razorpay', 'Senior communication designer'], ['2023', 'Razorpay', 'Product Designer II, gift cards'], ['2026', 'Equiti Group', 'Senior product designer']]
   var H = [
     ['hob-kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
     ['hob-pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
@@ -92,8 +92,11 @@
       '<p>I finished my MCA in Coimbatore and started as a graphic designer at Orita Sinclair in Bengaluru in 2018, then moved to Simplilearn. Those years kept me busy with brand, print, motion graphics and the odd hand-coded web page, and taught me to make things read clearly.</p>' +
       '<p>In 2021 I joined Razorpay and stayed for five years, working my way from how the products were communicated into the products themselves, with nine months as a Designer in Residence at 10kDesigners along the way.</p>' +
       '<p>I\'m at Equiti Group now.</p></div>' +
-      '<div class="side"><div class="route" id="route"><p class="lbl">Career</p><ol aria-label="Career">' + ROUTE.map(function (r, i) { return '<li data-reveal' + (i ? '' : ' class="now"') + '><span class="yr">' + r[0] + '</span><span class="rl"><b>' + r[1] + (i ? '' : ' <i>Now</i>') + '</b>' + r[2] + '</span></li>' }).join('') + '</ol></div>' +
-      '<figure class="polaroid"><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div></div></section>' +
+      '<figure class="polaroid"><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div>' +
+      '<div class="route" id="route"><p class="lbl">The route so far</p>' +
+        '<div class="zones" aria-hidden="true"><span class="z1">Coimbatore</span><span class="z2">Bengaluru</span></div>' +
+        '<div class="rw"><ol class="stops" aria-label="Career, oldest first">' + ROUTE.map(function (r, i) { var last = i === ROUTE.length - 1; return '<li style="--i:' + i + '"' + (last ? ' class="now" aria-current="step"' : '') + '><span class="yr">' + r[0] + '</span><span class="dot" aria-hidden="true"></span><b>' + r[1] + '</b><span class="rl">' + r[2] + (last ? '<i>Now</i>' : '') + '</span></li>' }).join('') + '</ol>' +
+        '<img class="rt" src="' + ART + 'route-train.webp" alt="" width="568" height="83" aria-hidden="true"></div></div></section>' +
     '<section class="band" id="off" aria-labelledby="off-h"><div class="wrap">' + lbl('Off the clock') + '<h2 id="off-h" class="sm">When I\'m not designing</h2><ul class="hob">' +
       H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +
     '</main>' +
@@ -117,6 +120,9 @@
     var links = $$('[data-nav]', top), cur = ''
     var navIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var id = { off: 'about', now: '', 'hello-sec': '' }[e.target.id]; if (id === undefined) id = e.target.id; if (id === cur) return; cur = id; links.forEach(function (l) { var on = l.getAttribute('data-nav') === id; l.classList.toggle('on', on); if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current') }) }) }, { rootMargin: '-40% 0px -55% 0px' })
     $$('#hello-sec, #now, #work, #about, #off, #contact').forEach(function (s) { navIO.observe(s) })
+    var route = $('#route')
+    if (!calm) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { route.classList.add('go'); o.disconnect() } }, { threshold: .45 }).observe(route)
+    else route.classList.add('done')
     if (!calm) {
       document.documentElement.classList.add('rv')
       var revIO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); revIO.unobserve(e.target) } }) }, { rootMargin: '0px 0px -8% 0px', threshold: .12 })
