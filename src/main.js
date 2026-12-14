@@ -23,12 +23,24 @@
   var PROOF = [
     ['Builds', [['Responsive screen skill', 'A Claude Code skill that adapts one screen for web, tablet and mobile.'], ['Jira-to-Figma agent', 'Drafts small fixes from a ticket and prepares developer handoff.'], ['Gift card console front end', 'Built with Claude Code at Razorpay.']]],
     ['Thinks', [['Equiti\'s design system', 'Built from scratch: 15+ components, now used by the whole design team.'], ['Systems over screens', 'Program-based ordering and split payment both replaced workarounds with a model.'], ['Trained for both sides', 'A Master of Computer Applications and a diploma in interaction design.']]],
-    ['Mentors', [['At Equiti', 'Lead design across 3 modules and guide a designer.'], ['10kDesigners', 'Designer in Residence for nine months.'], ['Recognised at Razorpay', 'Game Changer and Rookie MVP awards.']]]
+    ['Mentors', [['At Equiti', 'Lead design across 3 modules and guide a designer.'], ['10kDesigners', 'Designer in Residence for nine months.']]]
   ]
+  // recognition: [icon, title, where and when]
+  var AWARDS = [
+    ['cup', 'AI Hackathon, winner', 'Razorpay · 2025'],
+    ['star', 'Multiplier award, twice', 'Razorpay · 2025 & 2026'],
+    ['medal', 'Game Changer award', 'Razorpay · 2021'],
+    ['ribbon', 'Rookie MVP', 'Razorpay']
+  ]
+  var AW = {
+    cup: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
+    star: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
+    medal: '<path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="5"/><path d="M12 12.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
+    ribbon: '<circle cx="12" cy="9" r="5.5"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>'
+  }
   // skills, word for word from the résumé
   var SKILLS = [
     ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
-    ['Tools', ['Figma', 'HTML and CSS', 'Jira']],
     ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']]
   ]
   var ROUTE = [['2015–18 · Coimbatore', 'MCA, Kumaraguru College of Technology'], ['2018 · Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2019 · Simplilearn', 'Senior graphic and motion designer'], ['2021 · Razorpay', 'Senior communication designer, promoted in 2022'], ['2023 · Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2026 · Equiti Group', 'Senior product designer']]
@@ -45,6 +57,11 @@
   var NAV = [['work', 'Work'], ['about', 'About'], ['contact', 'Contact']]
   // the time in Bengaluru, e.g. "3:24 pm"
   function bglr() { try { return new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true }).format(new Date()).toLowerCase() } catch (e) { return 'daytime' } }
+  function greet() {
+    var h = 12
+    try { h = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false }).format(new Date()) % 24 } catch (e) {}
+    return h < 5 ? 'Good night' : h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'
+  }
   function lbl(t) { return '<p class="lbl">' + t + '</p>' }
   function caseStudy(p, i) {
     return '<article class="case" data-reveal>' +
@@ -60,8 +77,9 @@
       '<a class="pill" href="' + RESUME + '"' + EXT + '>Résumé</a></nav></div></header>' +
     '<main>' +
     '<section class="hero" id="hello-sec" aria-label="Introduction"><div class="wrap hero-t">' +
-      '<h1>Senior product designer at Equiti. <em>Five years at Razorpay.</em></h1>' +
-      '<p class="lede">I build my own AI tools, think in systems and mentor other designers. Bengaluru.</p>' +
+      '<p class="hi"><b id="greet">' + greet() + '</b> from Bengaluru</p>' +
+      '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em>, <em>builds with AI</em> and <em>mentors designers</em>.</h1>' +
+      '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
         '<img class="pl" src="' + ART + 'hero-plate.webp" width="1792" height="768" alt="" fetchpriority="high">' +
@@ -76,6 +94,8 @@
     '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + lbl('Skills') + '<h2 id="sk-h" data-reveal>What I work with</h2><div class="skills">' +
       SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
     '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
+    '<section class="sec wrap" id="awards" aria-labelledby="aw-h">' + lbl('Recognition') + '<h2 id="aw-h" class="vh">Recognition</h2><ul class="awards">' +
+      AWARDS.map(function (a) { return '<li data-reveal><svg class="aw-i" viewBox="0 0 24 24" aria-hidden="true">' + AW[a[0]] + '</svg><b>' + a[1] + '</b><span>' + a[2] + '</span></li>' }).join('') + '</ul></section>' +
     '<section class="sec wrap" aria-labelledby="btm-h"><div class="proof">' + lbl('The proof behind the tagline') + '<h2 id="btm-h">Builds · thinks · mentors</h2><div class="proof-g">' +
       PROOF.map(function (p) { return '<div data-reveal><h3>' + p[0] + '</h3><ul>' + p[1].map(function (i) { return '<li><b>' + i[0] + '</b>' + i[1] + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></div></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
@@ -122,7 +142,7 @@
     try { navigator.clipboard.writeText(EMAIL).then(function () { done('Copied') }, function () { done('Press and hold to copy') }) } catch (err) { done('Press and hold to copy') }
   })
   initScene(); initLake()
-  setInterval(function () { var c = $('#clock'); if (c) c.textContent = bglr() }, 30000)
+  setInterval(function () { var c = $('#clock'); if (c) c.textContent = bglr(); var g = $('#greet'); if (g) g.textContent = greet() }, 30000)
 
   // Run a frame loop only while its element is on screen and the tab is visible.
   function whileVisible(el, tick) {
