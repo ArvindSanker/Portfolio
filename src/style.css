@@ -83,8 +83,6 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .bridge { left: 38.3%; top: 48.6%; width: 26.2%; height: 4%; overflow: hidden }
 .train { position: absolute; bottom: 0; left: 100%; width: 64%; animation: train 30s linear infinite }
 @keyframes train { 0% { left: 100% } 72% { left: -66% } 100% { left: -66% } }
-/* the metro is drawn on a canvas over the viaduct (see initMetro) */
-.metro { left: 72.545%; top: 52.083%; width: 27.455%; height: 31.25%; pointer-events: none }
 .scene.paused * { animation-play-state: paused }
 .scene.still .cl, .scene.still .cl img, .scene.still .train { animation: none }
 .scene.still .cl img { transform: scaleY(var(--sy, 1)) }

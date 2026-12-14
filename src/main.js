@@ -62,7 +62,6 @@
         '<div class="sky">' + [['c1', 1], ['c2', 2], ['c3', 1], ['c4', 2], ['c5', 3]].map(function (c) { return '<i class="cl ' + c[0] + '"><img src="' + ART + 'cloud-' + c[1] + '.webp" alt=""></i>' }).join('') + '</div>' +
         '<canvas class="water" width="1190" height="281"></canvas>' +
         '<div class="bridge"><img class="train" src="' + ART + 'train.webp" alt=""></div>' +
-        '<canvas class="metro" width="984" height="480"></canvas>' +
       '</div></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
@@ -122,10 +121,9 @@
   }
   function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
 
-  // Hero: the train, metro and clouds move with CSS; the river shimmers on a canvas.
+  // Hero: the metro stands on the viaduct (painted in); the train and clouds move with CSS; the river shimmers on a canvas.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
-    initMetro(scene)
     if (calm) { scene.classList.add('still'); return }
     new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
     var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
@@ -151,53 +149,6 @@
         ctx.drawImage(mask, 0, 0)
       })
     }) })
-  }
-
-  // The metro runs the viaduct like a real train: each coach is a stiff body on two bogies, and every bogie sits on the
-  // rails traced from the artwork. Going round the far U-bend the coaches pivot at their joints, then the train runs towards you,
-  // growing with the track's perspective. Coaches keep upright sides; only their length follows the track.
-  function initMetro(scene) {
-    var cv = $('.metro', scene), ctx = cv.getContext('2d'), img = new Image()
-    img.src = ART + 'metro-3q.webp'
-    var V = [[1170, 446, 2.3], [1270, 459, 2.5], [1340, 469, 2.7], [1380, 476, 2.9], [1405, 480, 3], [1440, 485, 3.1], [1480, 493, 3.2], [1520, 501, 3.3], [1560, 511, 3.4], [1620, 529, 4.2], [1680, 547, 5], [1740, 561, 5.8], [1792, 572, 6.7], [1900, 596, 8.4], [2050, 630, 10.5]]
-    var OX = 1300, OY = 400, S = 2, pts = []
-    function cr(a, b, c, d, u) { return .5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (-a + 3 * b - 3 * c + d) * u * u * u) }
-    for (var i = 0; i < V.length - 1; i++) {
-      var a = V[Math.max(i - 1, 0)], b = V[i], c = V[i + 1], d = V[Math.min(i + 2, V.length - 1)]
-      var n = Math.ceil(Math.hypot(c[0] - b[0], c[1] - b[1]) * 2)
-      for (var k = 0; k < n; k++) { var u = k / n; pts.push([cr(a[0], b[0], c[0], d[0], u), cr(a[1], b[1], c[1], d[1], u), b[2] + (c[2] - b[2]) * u]) }
-    }
-    var R = [0]
-    for (i = 1; i < pts.length; i++) R.push(R[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]) / pts[i][2])
-    function at(r) { // point on the rails at distance r (in gauges); the near rail sits half a gauge below the centre line
-      if (r <= 0) r = 0; var lo = 0, hi = R.length - 1
-      while (hi - lo > 1) { var m = (lo + hi) >> 1; if (R[m] < r) lo = m; else hi = m }
-      var p = pts[lo], q = pts[hi], f = R[hi] > R[lo] ? Math.min(1, (r - R[lo]) / (R[hi] - R[lo])) : 0, g = p[2] + (q[2] - p[2]) * f
-      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f + g * .5, g]
-    }
-    // coaches cut from the drawing: sprite x-range, rear and front bogie points, height at the front end
-    var CAB = { x0: 288, x1: 1000, r: [330, 150], f: [860, 244], h: 192 }, MID = { x0: 0, x1: 284, r: [36, 115], f: [262, 140], h: 132 }
-    var L = 13, GAP = 1.1, TALL = 5.6, END = R[R.length - 1], SPEED = 7.5, TRAIN = 3 * L + 2 * GAP, CYCLE = (END + TRAIN) / SPEED
-    var CLIP = 1377 // the train comes out from behind the far bend
-    function coach(cut, rf) {
-      var F = at(rf), B = at(rf - L), span = cut.f[0] - cut.r[0]
-      var ax = (F[0] - B[0]) / span, ay = (F[1] - B[1]) / span, m = (cut.f[1] - cut.r[1]) / span, sy = F[2] * TALL / cut.h
-      ctx.globalAlpha = 1
-      ctx.setTransform(S, 0, 0, S, -OX * S, -OY * S)
-      ctx.transform(ax, ay - m * sy, 0, sy, B[0] - ax * cut.r[0], B[1] - ay * cut.r[0] - sy * cut.r[1] + m * sy * cut.r[0])
-      ctx.drawImage(img, cut.x0, 0, cut.x1 - cut.x0, img.height, cut.x0, 0, cut.x1 - cut.x0, img.height)
-    }
-    function draw(head) {
-      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height)
-      ctx.save(); ctx.beginPath(); ctx.rect((CLIP - OX) * S, 0, cv.width, cv.height); ctx.clip()
-      coach(MID, head - 2 * (L + GAP)); coach(MID, head - (L + GAP)); coach(CAB, head)
-      ctx.restore()
-    }
-    loaded(img, function () {
-      if (calm) { draw(END * .7); return }
-      var R0 = R[pts.findIndex(function (p) { return p[0] >= CLIP - 2 })]
-      whileVisible(scene, function (t) { draw(Math.min(R0 + (t % CYCLE) * SPEED, END + TRAIN)) })
-    })
   }
 
   // Say hello: a lake at dusk you can play with. Ripples follow the pointer; tapping a tree drops petals or leaves.
