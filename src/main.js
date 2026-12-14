@@ -203,20 +203,62 @@
         c.putImageData(out, 0, Y)
         // now and then the lake moves on its own
         amb -= dt; if (amb < 0) { amb = .5 + Math.random() * 1.2; drop((Math.random() * W) | 0, Y + 8 + ((Math.random() * (WH - 16)) | 0), 60, 1) }
-        // petals and leaves
+        // petals and leaves: each one tumbles and swings like a real falling leaf, then floats and slowly sinks
         f.clearRect(0, 0, W, H)
+        var k = W / 896
         for (var n = parts.length - 1; n >= 0; n--) {
           var q = parts[n]
+          if (q.delay > 0) { q.delay -= dt; continue }
+          q.age += dt
           if (!q.floating) {
-            q.vy = Math.min(q.vy + 40 * dt * (W / 896), 75 * (W / 896)); q.x += (q.vx + Math.sin(t * 2.4 + q.ph) * 28 * (W / 896)) * dt; q.y += q.vy * dt; q.r += q.vr * dt
+            var sw = Math.sin(q.age * q.w + q.ph)
+            // falling-leaf motion: drift sideways on each swing, drop fastest through the middle of the swing, slow at the ends
+            q.x += (sw * q.amp + q.wind) * k * dt
+            q.y += q.vt * k * (.45 + .55 * Math.abs(Math.cos(q.age * q.w + q.ph))) * Math.min(1, q.age * 2.5) * dt
+            q.r = q.r0 + sw * .9; q.fl += q.vf * dt
             var lx = Math.max(0, Math.min(W - 1, q.x | 0))
-            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 2.4; drop(lx, q.y | 0, 120, 2) }
-          } else { q.life -= dt; q.x += 4 * dt; if (q.life <= 0) { parts.splice(n, 1); continue } }
-          f.save(); f.globalAlpha = q.floating ? Math.max(0, q.life / 2.4) * .9 : .95; f.translate(q.x, q.y); f.rotate(q.r); f.fillStyle = q.col
-          f.beginPath(); f.ellipse(0, 0, q.s, q.s * (q.leaf ? .42 : .62), 0, 0, Math.PI * 2); f.fill()
-          if (q.leaf) { f.strokeStyle = 'rgba(40,60,20,.5)'; f.lineWidth = .6; f.beginPath(); f.moveTo(-q.s, 0); f.lineTo(q.s, 0); f.stroke() }
+            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 5 + Math.random() * 2; q.max = q.life; q.fl = Math.random() < .5 ? 0 : Math.PI; drop(lx, q.y | 0, 90, 2) }
+          } else {
+            q.life -= dt; if (q.life <= 0) { parts.splice(n, 1); continue }
+            q.x += (5 + Math.sin(q.age * .7 + q.ph) * 3) * k * dt; q.y += .6 * k * dt; q.r += Math.sin(q.age * .5 + q.ph) * .15 * dt
+            q.fl = Math.round(q.fl / Math.PI) * Math.PI
+          }
+          var fl = Math.cos(q.fl), sc = Math.max(.14, Math.abs(fl)), back = fl < 0
+          f.save()
+          f.translate(q.x, q.y)
+          if (q.floating) { // lying on the water: flatter, a soft shadow, and it sinks out of sight
+            var fade = Math.min(1, q.life / (q.max * .55))
+            f.globalAlpha = .28 * fade; f.fillStyle = '#2a2440'; f.beginPath(); f.ellipse(1.2 * k, 1.6 * k, q.s * 1.05, q.s * .32, q.r, 0, 6.3); f.fill()
+            f.globalAlpha = fade; f.scale(1, .42); f.rotate(q.r)
+          } else { f.rotate(q.r); f.scale(1, sc) }
+          ;(q.leaf ? leaf : petal)(f, q.s, back ? q.c2 : q.c1, back ? q.c1 : q.c0)
           f.restore()
         }
+      }
+      // a tabebuia petal: narrow where it joined the flower, wide and soft at the tip, fine ink edge like the painting
+      function petal(f, s, c1, c0) {
+        var g = f.createLinearGradient(-s, 0, s, 0); g.addColorStop(0, c0); g.addColorStop(.55, c1); g.addColorStop(1, c1)
+        f.beginPath(); f.moveTo(-s, 0)
+        f.bezierCurveTo(-s * .55, -s * .38, s * .1, -s * .82, s * .78, -s * .5)
+        f.bezierCurveTo(s * 1.12, -s * .28, s * 1.1, s * .3, s * .72, s * .48)
+        f.bezierCurveTo(s * .1, s * .74, -s * .55, s * .34, -s, 0)
+        f.fillStyle = g; f.fill()
+        f.lineWidth = Math.max(.5, s * .08); f.strokeStyle = 'rgba(110,30,70,.38)'; f.stroke()
+        f.lineWidth = Math.max(.4, s * .05); f.strokeStyle = 'rgba(150,50,95,.22)'
+        f.beginPath(); f.moveTo(-s * .85, 0); f.quadraticCurveTo(0, -s * .05, s * .75, -s * .1); f.moveTo(-s * .6, 0); f.quadraticCurveTo(0, s * .2, s * .6, s * .3); f.stroke()
+      }
+      // a rain-tree leaflet: pointed oval, a midrib and a few side veins
+      function leaf(f, s, c1, c0) {
+        var g = f.createLinearGradient(0, -s * .5, 0, s * .5); g.addColorStop(0, c1); g.addColorStop(1, c0)
+        f.beginPath(); f.moveTo(-s, 0)
+        f.bezierCurveTo(-s * .45, -s * .62, s * .45, -s * .5, s * 1.05, 0)
+        f.bezierCurveTo(s * .45, s * .5, -s * .45, s * .62, -s, 0)
+        f.fillStyle = g; f.fill()
+        f.lineWidth = Math.max(.5, s * .07); f.strokeStyle = 'rgba(30,50,15,.45)'; f.stroke()
+        f.lineWidth = Math.max(.4, s * .05); f.strokeStyle = 'rgba(225,235,180,.55)'
+        f.beginPath(); f.moveTo(-s * 1.15, 0); f.lineTo(s * .95, 0)
+        for (var v = -.5; v <= .5; v += .33) { f.moveTo(s * v, 0); f.lineTo(s * (v + .28), -s * .3); f.moveTo(s * v, 0); f.lineTo(s * (v + .28), s * .3) }
+        f.stroke()
       }
       function at(e) { var b = cv.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / b.width * W), Math.round((e.clientY - b.top) / b.height * H)] }
       var lp = null
@@ -234,12 +276,23 @@
         for (var j = -R; j <= R; j += 2) for (var i = -R; i <= R; i += 2) {
           var X = x + i, Yy = y + j; if (X < 0 || X >= W || Yy < 0 || Yy >= H) continue
           var k = (Yy * W + X) * 4, r = base[k], g = base[k + 1], b = base[k + 2]
-          if (r > 140 && r - g > 25 && b > g) np++; else if (g > r && g > b - 12 && g < 200) ng++
+          if (r > 140 && r - g > 25 && b > g) np++; else if (g >= r - 12 && g > b + 4 && g < 200 && !(r - g > 25)) ng++
         }
         if (np + ng < 4) return
-        var pink = np >= ng
-        var cols = pink ? ['#f4a6c6', '#ee8fb5', '#f9c6da', '#e97aa6'] : ['#6f9a3a', '#89ad4a', '#557f2c', '#a3b85a']
-        for (var n = 0; n < 14; n++) parts.push({ x: x + (Math.random() - .5) * W / 22, y: y + (Math.random() - .5) * W / 40, vx: (Math.random() - .5) * 70, vy: Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - .5) * 4, ph: Math.random() * 6, s: (pink ? 4.5 : 5.5) * (W / 896) * (.7 + Math.random() * .6), col: cols[n % 4], leaf: !pink, land: Y + 6 + Math.random() * (H - Y - 12) })
+        var pink = np >= ng, k0 = W / 896
+        // petal colours: pale where it joined the flower, deeper pink at the tip, a darker back; leaves light on top, darker underneath
+        var P = [['#fbe3ee', '#f2a3c4', '#d9799f'], ['#fde9f1', '#ec8fb6', '#cf6a95'], ['#f8dbe8', '#f5b3cf', '#de86ab']]
+        var G = [['#a8a85a', '#7a8a3c', '#56632a'], ['#b8ae68', '#8d9446', '#646a31'], ['#9a9c50', '#6b7b34', '#4a5524']]
+        var count = pink ? 11 : 8
+        for (var n = 0; n < count; n++) {
+          var cs = (pink ? P : G)[n % 3]
+          parts.push({
+            x: x + (Math.random() - .5) * W / 14, y: y + (Math.random() - .5) * W / 30, delay: n * .07 + Math.random() * .25, age: 0,
+            vt: (pink ? 34 : 46) + Math.random() * 18, amp: 22 + Math.random() * 26, w: 2.2 + Math.random() * 1.6, ph: Math.random() * 6.3,
+            wind: 6 + Math.random() * 8, r0: Math.random() * 6.3, r: 0, fl: Math.random() * 6.3, vf: (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 4),
+            s: (pink ? 6.2 : 7) * k0 * (.75 + Math.random() * .5), c0: cs[0], c1: cs[1], c2: cs[2], leaf: !pink, land: Y + 6 + Math.random() * (H - Y - 12)
+          })
+        }
         if (parts.length > 220) parts.splice(0, parts.length - 220)
       })
       whileVisible(box, step)
