@@ -157,11 +157,18 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .hob p:last-child { font-size: 15px; color: var(--body) }
 
 /* contact */
-/* skills: three plain columns, the résumé's words */
-.skills { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 32px 56px }
-.skills h3 { margin: 0 0 4px; padding-bottom: 12px; border-bottom: 1px solid var(--fg); font: 600 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--fg) }
-.skills ul { list-style: none; margin: 0; padding: 0 }
-.skills li { padding: 9px 0; border-bottom: 1px solid var(--line); font: 400 21px/1.3 var(--display); color: var(--fg) }
+/* skills: the résumé's words as paper tags, pinned on slightly crooked */
+.skills { margin-top: 36px; display: grid; gap: 28px }
+.skills > div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 12px 24px; align-items: start }
+.skills h3 { margin: 10px 0 0; font: 600 13px/1 var(--text); letter-spacing: .08em; text-transform: uppercase; color: var(--mute) }
+.skills ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px 12px }
+.skills li { padding: 8px 13px 7px; background: var(--paper); border: 1.5px solid var(--fg); box-shadow: 3px 3px 0 var(--ac); font: 500 14px/1.2 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; letter-spacing: -.01em; color: var(--fg); rotate: -1.2deg; transition: rotate .25s var(--ease), translate .25s var(--ease), box-shadow .25s var(--ease) }
+.skills li:nth-child(3n+2) { rotate: .9deg }
+.skills li:nth-child(3n) { rotate: -.4deg }
+.skills li:nth-child(4n) { rotate: 1.4deg }
+@media (hover: hover) and (pointer: fine) { .skills li:hover { rotate: 0deg; translate: -1px -2px; box-shadow: 5px 5px 0 var(--ac) } }
+@media (max-width: 640px) { .skills > div { grid-template-columns: 1fr } .skills h3 { margin: 0 } .skills ul { gap: 12px 10px } .skills li { font-size: 13px; padding: 7px 11px 6px } }
+@media (prefers-reduced-motion: reduce) { .skills li { transition: none } }
 
 /* contact: a letterhead, not a set of buttons */
 .foot-in { padding-top: 112px; padding-bottom: 72px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px 72px; align-items: end }
@@ -208,8 +215,4 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 @media (max-width: 560px) {
   .reach > div { grid-template-columns: 1fr; gap: 6px }
   .reach dd { font-size: 20px }
-  .skills { gap: 28px }
-  .skills ul { padding-top: 10px; display: flex; flex-wrap: wrap; gap: 2px 0 }
-  .skills li { padding: 0; border: 0; font-size: 19px; line-height: 1.5 }
-  .skills li:not(:last-child)::after { content: '·'; margin: 0 .45em; color: var(--mute) }
 }
