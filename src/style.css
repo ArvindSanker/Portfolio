@@ -48,13 +48,16 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 @media (hover: hover) and (pointer: fine) { .top nav a:hover { color: var(--fg) } .top nav .pill:hover { color: var(--ac); border-color: var(--ac) } }
 
 /* hero: the line, then the three cities underneath it, never behind it */
-.hero-t { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 40px; text-align: center }
-.hero h1 { max-width: 21ch; margin-inline: auto; font: 400 clamp(40px, 5.4vw, 74px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: pretty }
+/* the whole first fold fits the screen: text on top, the panorama fills whatever height is left */
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - 73px) }
+.hero-t { flex: none; width: 100%; padding-top: clamp(32px, min(7vw, 8svh), 96px); padding-bottom: clamp(20px, 4svh, 40px); text-align: center }
+.hero h1 { max-width: 21ch; margin-inline: auto; font: 400 clamp(36px, min(5.4vw, 7.4svh), 74px)/1.04 var(--display); letter-spacing: -.02em; text-wrap: pretty }
 .hero h1 em { color: var(--mute) }
-.hero .lede { margin: 22px auto 0; max-width: 34em; color: var(--body); font-size: 19px }
-.ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: 32px }
-.scene { position: relative; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%) }
-.plate { position: relative; width: max(100%, 880px); left: 50%; translate: -50% 0; aspect-ratio: 1792 / 768 }
+.hero .lede { margin: clamp(14px, 2.4svh, 22px) auto 0; max-width: 34em; color: var(--body); font-size: 19px }
+.ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(20px, 3.4svh, 32px) }
+.scene { position: relative; flex: 1 1 auto; min-height: 200px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%) }
+/* the painting keeps its proportions; when the fold is short it loses a little sky and mostly river, so the landmarks stay */
+.plate { --pw: max(100%, 880px, var(--sh, 0px) * 1792 / 768); position: absolute; width: var(--pw); top: min(0px, (var(--sh, 0px) - var(--pw) * 768 / 1792) * .3); left: 50%; translate: -50% 0; aspect-ratio: 1792 / 768 }
 .plate > * { position: absolute }
 .pl { inset: 0; width: 100%; height: 100% }
 /* clouds drift across the sky and pass behind the temple tower and the hills */

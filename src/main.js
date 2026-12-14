@@ -123,6 +123,8 @@
   // Hero: the metro stands on the viaduct (painted in); the train and clouds move with CSS; the river shimmers on a canvas.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
+    // the panorama fills the rest of the first screen; the scene's height sizes and crops the painting (see .plate)
+    if (window.ResizeObserver) new ResizeObserver(function (es) { scene.style.setProperty('--sh', es[0].contentRect.height + 'px') }).observe(scene)
     if (calm) { scene.classList.add('still'); return }
     new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
     var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
