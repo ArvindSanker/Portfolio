@@ -69,7 +69,7 @@
     '<section class="hero" id="hello-sec" aria-label="Introduction"><div class="wrap hero-t">' +
       '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em>, <em>builds with AI</em> and <em>mentors designers</em>.</h1>' +
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
-      '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +
+      '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
         '<img class="pl" src="' + ART + 'hero-plate.webp" width="1792" height="768" alt="" fetchpriority="high">' +
         '<div class="sky">' + [['c1', 1], ['c2', 2], ['c3', 1], ['c4', 2], ['c5', 3]].map(function (c) { return '<i class="cl ' + c[0] + '"><img src="' + ART + 'cloud-' + c[1] + '.webp" alt=""></i>' }).join('') + '</div>' +
