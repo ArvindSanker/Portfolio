@@ -32,12 +32,6 @@
     ['medal', 'Game Changer award', 'Razorpay · 2021'],
     ['ribbon', 'Rookie MVP', 'Razorpay']
   ]
-  var AW = {
-    cup: '<path d="M8 4h8v5a4 4 0 0 1-8 0V4zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/>',
-    star: '<path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/>',
-    medal: '<path d="M8 3l2.5 6M16 3l-2.5 6"/><circle cx="12" cy="15" r="5"/><path d="M12 12.5l.9 1.8 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/>',
-    ribbon: '<circle cx="12" cy="9" r="5.5"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 13.5L7 21l5-2.5 5 2.5-1.5-7.5"/>'
-  }
   // skills, word for word from the résumé
   var SKILLS = [
     ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
@@ -95,7 +89,7 @@
       SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
     '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
     '<section class="sec wrap" id="awards" aria-labelledby="aw-h">' + lbl('Recognition') + '<h2 id="aw-h" class="vh">Recognition</h2><ul class="awards">' +
-      AWARDS.map(function (a) { return '<li data-reveal><svg class="aw-i" viewBox="0 0 24 24" aria-hidden="true">' + AW[a[0]] + '</svg><b>' + a[1] + '</b><span>' + a[2] + '</span></li>' }).join('') + '</ul></section>' +
+      AWARDS.map(function (a) { return '<li data-reveal><img class="aw-art" src="' + ART + 'aw-' + a[0] + '.webp" alt="" width="720" height="535" loading="lazy"><b>' + a[1] + '</b><span>' + a[2] + '</span></li>' }).join('') + '</ul></section>' +
     '<section class="sec wrap" aria-labelledby="btm-h"><div class="proof">' + lbl('The proof behind the tagline') + '<h2 id="btm-h">Builds · thinks · mentors</h2><div class="proof-g">' +
       PROOF.map(function (p) { return '<div data-reveal><h3>' + p[0] + '</h3><ul>' + p[1].map(function (i) { return '<li><b>' + i[0] + '</b>' + i[1] + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></div></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
