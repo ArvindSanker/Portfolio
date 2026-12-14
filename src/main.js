@@ -152,6 +152,16 @@
     var scene = $('#scene'); if (!scene) return
     // the panorama fills the rest of the first screen; the scene's height sizes and crops the painting (see .plate)
     if (window.ResizeObserver) new ResizeObserver(function (es) { scene.style.setProperty('--sh', es[0].contentRect.height + 'px') }).observe(scene)
+  // desktop: the full painting fits the first screen; the headline overlaps as much plain sky as it needs (never past the mountains)
+  var hero = $('#hello-sec'), ht = $('.hero-t')
+  function fitFold() {
+    if (innerWidth <= 760) { scene.style.marginTop = ''; return }
+    var H = innerWidth * 768 / 1792, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
+    var top = Math.min(Math.max(avail - H, T - .45 * H), T - .22 * H)
+    scene.style.marginTop = Math.round(top - T) + 'px'
+  }
+  fitFold(); addEventListener('resize', fitFold)
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFold)
     if (calm) { scene.classList.add('still'); return }
     new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
     var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
