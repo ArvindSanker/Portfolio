@@ -1,5 +1,6 @@
 (function () {
-  var IMG = { me: 'work/arvind-portrait.webp', w1: 'work/gcms-cover.webp', w2: 'work/checkout-cover.webp', cities: 'work/three-cities.webp' }
+  var IMG = { me: 'work/art/arvind-illustrated.webp', w1: 'work/gcms-cover.webp', w2: 'work/checkout-cover.webp' }
+  var ART = 'work/art/'
   var RESUME = 'work/arvind-sanker-resume.pdf'
   var EMAIL = 'arvindsanker11@gmail.com'
   var WA = '919894921627' // WhatsApp: country code + digits; used only inside the link
@@ -15,8 +16,8 @@
   var EXT = ' target="_blank" rel="noopener"'
 
   var P = [
-    { url: 'https://www.figma.com/deck/ekIWiXMlcyLfg4REkVmmGI/Merchants-can-now-issue-gift-cards--in-under-a-minute?node-id=2-10&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Card Operations', meta: '01 · Enterprise console · Product Designer II, 2023–26', title: 'Gift-card operations that merchants run themselves', out: '₹500 Cr+', outl: 'gift card GMV, up from ₹55 Cr. The target was ₹209 Cr.', img: 'w1', alt: 'Gift card orders dashboard with order detail drawers: generated, processing and failed', sum: 'Enterprise merchants relied on resellers, manual files and support loops to issue gift cards. I designed a self-serve console for ordering, tracking and support, and built its front end with Claude Code.', problem: 'One merchant made 14,518 API calls as a bulk-order workaround.', decision: 'Program-based ordering: pick a program, add denominations, review, place.', result: 'Ordering moved from resellers to merchants themselves, and GMV went well past the target.' },
-    { url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Cards on Checkout', meta: '02 · Razorpay Checkout · Product Designer II, 2023–26', title: 'Gift cards on checkout, when the balance isn\'t enough', out: '₹45 Cr+', outl: 'early GMV, beating the ₹38 Cr target.', img: 'w2', alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment', sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.', problem: 'When the balance fell short, there was no way to pay the difference.', decision: 'Split payment: apply the gift card, pay the rest with UPI or a card.', result: 'A gift card can now pay for any cart, whatever its balance.' }
+    { url: 'https://www.figma.com/deck/ekIWiXMlcyLfg4REkVmmGI/Merchants-can-now-issue-gift-cards--in-under-a-minute?node-id=2-10&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Card Operations', meta: '01 · Enterprise console · Product Designer II, 2023–26', title: 'Gift-card operations that merchants run themselves', out: '₹500 Cr+', outl: 'gift card GMV, up from ₹55 Cr. The target was ₹209 Cr.', img: 'w1', alt: 'Gift card orders dashboard with order detail drawers: generated, processing and failed', sum: 'Enterprise merchants relied on resellers, manual files and support loops to issue gift cards. I designed a self-serve console for ordering, tracking and support, and built its front end with Claude Code.' },
+    { url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Cards on Checkout', meta: '02 · Razorpay Checkout · Product Designer II, 2023–26', title: 'Gift cards on checkout, when the balance isn\'t enough', out: '₹45 Cr+', outl: 'early GMV, beating the ₹38 Cr target.', img: 'w2', alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment', sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.' }
   ]
   var STATS = [['5 lakh+', 'users in the super app'], ['1 lakh+', 'users onboarded to stocks after launch'], ['15+', 'components in the design system I built'], ['3', 'modules I lead, guiding one designer']]
   var PROOF = [
@@ -26,10 +27,10 @@
   ]
   var ROUTE = [['2015–18 · Coimbatore', 'MCA, Kumaraguru College of Technology'], ['2018 · Orita Sinclair', 'Graphic designer, and a diploma in user interaction design'], ['2019 · Simplilearn', 'Senior graphic and motion designer'], ['2021 · Razorpay', 'Senior communication designer, promoted in 2022'], ['2023 · Razorpay', 'Product Designer II, gift cards in EngageHQ'], ['2026 · Equiti Group', 'Senior product designer']]
   var H = [
-    ['Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
-    ['Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
-    ['Long weekends', 'Solo, then family', 'Before marriage I travelled solo. Now it is family trips, on the safer side of the map. Different pace, better company.'],
-    ['Always rolling', 'Influencer, pending', 'I film everything on the road, planning to be a travel influencer. The footage is ready. The editor, also me, is busy. Maybe in future.']
+    ['hob-kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
+    ['hob-pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
+    ['hob-trip', 'Long weekends', 'Solo, then family', 'Before marriage I travelled solo. Now it is family trips, on the safer side of the map. Different pace, better company.'],
+    ['hob-cam', 'Always rolling', 'Influencer, pending', 'I film everything on the road, planning to be a travel influencer. The footage is ready. The editor, also me, is busy. Maybe in future.']
   ]
 
   var $ = function (q, el) { return (el || document).querySelector(q) }, $$ = function (q, el) { return [].slice.call((el || document).querySelectorAll(q)) }
@@ -38,11 +39,10 @@
   var NAV = [['work', 'Work'], ['about', 'About'], ['contact', 'Contact']]
   function lbl(t) { return '<p class="lbl">' + t + '</p>' }
   function caseStudy(p, i) {
-    return '<article class="case' + (i % 2 ? ' flip' : '') + '" data-reveal>' +
+    return '<article class="case" data-reveal>' +
       '<a class="case-fig" href="' + p.url + '"' + EXT + ' aria-label="Open the ' + p.name + ' case study (opens in a new tab)"><img src="' + IMG[p.img] + '" alt="' + p.alt + '" width="1600" height="1000" loading="lazy"></a>' +
       '<div class="case-t"><p class="meta">' + p.meta + '</p><h3>' + p.title + '</h3>' +
       '<p class="stat"><b>' + p.out + '</b><span>' + p.outl + '</span></p><p class="sum">' + p.sum + '</p>' +
-      '<dl class="pdr"><dt>Problem</dt><dd>' + p.problem + '</dd><dt>Decision</dt><dd>' + p.decision + '</dd><dt>Result</dt><dd>' + p.result + '</dd></dl>' +
       '<a class="btn" href="' + p.url + '"' + EXT + '><span>Read the case study</span>' + I.out + '</a></div></article>'
   }
 
@@ -56,13 +56,19 @@
       '<p class="kicker"><b>Arvind Sanker</b> · builds · thinks · mentors</p>' +
       '<h1>Senior product designer at Equiti. <em>Five years at Razorpay.</em></h1>' +
       '<p class="lede">I build my own AI tools, think in systems and mentor other designers. Bengaluru.</p>' +
-      '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="btn ghost" href="' + RESUME + '"' + EXT + '>Résumé (PDF)</a><a class="txt" href="#contact">Say hello</a></div></div>' +
-      '<div class="cities" role="img" aria-label="Cobalt porcelain-style panorama of three South Indian cities"><i style="--o:.22;--h:100%;--x:30%;--d:16"></i><i style="--o:.45;--h:88%;--x:70%;--d:34"></i><i style="--o:1;--h:76%;--x:50%;--d:60"></i></div>' +
+      '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a><a class="txt" href="#contact">Say hello</a></div></div>' +
+      '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
+        '<img class="pl" src="' + ART + 'hero-plate.webp" width="1792" height="768" alt="" fetchpriority="high">' +
+        '<div class="sky"><i class="cl c1"><img src="' + ART + 'cloud-1.webp" alt=""></i><i class="cl c2"><img src="' + ART + 'cloud-2.webp" alt=""></i><i class="cl c3"><img src="' + ART + 'cloud-3.webp" alt=""></i></div>' +
+        '<canvas class="water" width="1190" height="281"></canvas>' +
+        '<div class="bridge"><img class="train" src="' + ART + 'train.webp" alt=""></div>' +
+        '<div class="track"><i class="metro"><img src="' + ART + 'metro.webp" alt=""></i></div>' +
+      '</div></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
-      '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end. The screens are under NDA, so I\'m happy to walk you through them on a call.</p></div>' +
+      '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
       '<div class="stats">' + STATS.map(function (s) { return '<div data-reveal><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' }).join('') + '</div></div></section>' +
-    '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Two projects, both past their targets</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
+    '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
     '<section class="sec wrap" aria-labelledby="btm-h"><div class="proof">' + lbl('The proof behind the tagline') + '<h2 id="btm-h">Builds · thinks · mentors</h2><div class="proof-g">' +
       PROOF.map(function (p) { return '<div data-reveal><h3>' + p[0] + '</h3><ul>' + p[1].map(function (i) { return '<li><b>' + i[0] + '</b>' + i[1] + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></div></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
@@ -73,24 +79,16 @@
       '<div class="side"><div class="route" id="route"><ol aria-label="Career">' + ROUTE.map(function (r, i) { return '<li style="--i:' + i + '"><b>' + r[0] + '</b>' + r[1] + '</li>' }).join('') + '</ol></div>' +
       '<figure class="polaroid"><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div></div></section>' +
     '<section class="band" id="off" aria-labelledby="off-h"><div class="wrap">' + lbl('Off the clock') + '<h2 id="off-h" class="sm">When I\'m not designing</h2><ul class="hob">' +
-      H.map(function (h) { return '<li data-reveal><p class="when">' + h[0] + '</p><h3>' + h[1] + '</h3><p>' + h[2] + '</p></li>' }).join('') + '</ul></div></section>' +
+      H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +
     '</main>' +
     '<footer class="foot" id="contact" aria-labelledby="contact-h"><div class="wrap foot-in"><div>' + lbl('Contact') + '<h2 id="contact-h">Say hello.</h2></div>' +
       '<div class="reach"><button class="mail" type="button" data-copy>' + EMAIL + '<small aria-live="polite">' + COPY + '</small></button>' +
       (WA ? '<a class="wa" href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>Message on WhatsApp' + I.out + '</a>' : '') +
-      '<p class="links"><a href="' + RESUME + '"' + EXT + '>Résumé' + I.out + '</a>' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + I.out + '</a>' }).join('') + '</p></div></div>' +
+      '<p class="links">' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + I.out + '</a>' }).join('') + '</p></div></div>' +
+      '<div class="lake" id="lake"><div class="lake-in"><canvas class="lk" aria-hidden="true"></canvas><canvas class="lk-fx" aria-hidden="true"></canvas></div><p class="lake-hint">' + (matchMedia('(hover: hover)').matches ? 'Move over the water. Click a tree.' : 'Drag across the water. Tap a tree.') + '</p></div>' +
       '<div class="foot-b"><div class="wrap"><span>© 2026 Arvind Sanker</span><span>Bengaluru</span></div></div></footer>'
 
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
-  // The one signature effect: the three-cities panorama moves in three depths with the cursor.
-  var hero = $('#hello-sec'), layers = $$('.cities i'), raf = 0
-  if (!calm && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('mousemove', function (e) {
-      var x = e.clientX / innerWidth - .5; cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(function () { layers.forEach(function (l) { l.style.transform = 'translate3d(' + (-x * l.style.getPropertyValue('--d')) + 'px,0,0)' }) })
-    })
-    hero.addEventListener('mouseleave', function () { layers.forEach(function (l) { l.style.transform = '' }) })
-  }
   // Header gets a hairline once the page moves.
   var top = $('#top'), solid = false
   function head() { var s = scrollY > 8; if (s !== solid) { solid = s; top.classList.toggle('solid', s) } }
@@ -112,4 +110,139 @@
     var s = $('small', c), done = function (m) { s.textContent = m; setTimeout(function () { s.textContent = COPY }, 2000) }
     try { navigator.clipboard.writeText(EMAIL).then(function () { done('Copied') }, function () { done('Press and hold to copy') }) } catch (err) { done('Press and hold to copy') }
   })
+  initScene(); initLake()
+
+  // Run a frame loop only while its element is on screen and the tab is visible.
+  function whileVisible(el, tick) {
+    var on = false, vis = false, id = 0, last = 0
+    function loop(t) { if (!on) return; id = requestAnimationFrame(loop); if (t - last < 30) return; var dt = Math.min((t - last) / 1000, .1); last = t; tick(t / 1000, dt) }
+    function set() { var want = vis && !document.hidden; if (want === on) return; on = want; if (on) { last = performance.now(); id = requestAnimationFrame(loop) } else cancelAnimationFrame(id) }
+    new IntersectionObserver(function (es) { vis = es[0].isIntersecting; set() }).observe(el)
+    document.addEventListener('visibilitychange', set)
+  }
+  function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
+
+  // Hero: the train, metro and clouds move with CSS; the river shimmers on a canvas.
+  function initScene() {
+    var scene = $('#scene'); if (!scene) return
+    if (calm) { scene.classList.add('still'); return }
+    new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
+    var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
+    mask.src = ART + 'hero-water.png'
+    var W = 1190, H = 281, Y0 = 487
+    loaded(plate, function () { loaded(mask, function () {
+      scene.classList.add('live')
+      whileVisible(scene, function (t) {
+        ctx.globalCompositeOperation = 'source-over'
+        ctx.clearRect(0, 0, W, H)
+        for (var r = 0; r < H; r++) {
+          var d = r / H, y = Y0 + r
+          // small far ripples, wider near ones: two slow waves at different speeds
+          var dx = Math.sin(y * .23 + t * 1.6) * (.4 + d * 2.4) + Math.sin(y * .061 - t * .7) * (.3 + d * 1.6)
+          var dy = Math.sin(y * .5 + t * 2.1) * d * .9
+          ctx.drawImage(plate, dx + 2, y + dy, W, 1, 0, r, W, 1)
+        }
+        // a soft band of light drifting across the surface
+        var gx = ((t * 18) % (W + 600)) - 300, g = ctx.createLinearGradient(gx - 260, 0, gx + 260, 0)
+        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(255,255,255,0)')
+        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+        ctx.globalCompositeOperation = 'destination-in'
+        ctx.drawImage(mask, 0, 0)
+      })
+    }) })
+  }
+
+  // Say hello: a lake at dusk you can play with. Ripples follow the pointer; tapping a tree drops petals or leaves.
+  function initLake() {
+    var box = $('#lake'); if (!box) return
+    var cv = $('.lk', box), fx = $('.lk-fx', box), img = new Image()
+    img.src = ART + 'lake.webp'
+    img.addEventListener('load', function () {
+      var big = box.clientWidth * (devicePixelRatio || 1) > 1300
+      var W = big ? 1344 : 896, H = Math.round(W * 768 / 1792)
+      cv.width = fx.width = W; cv.height = fx.height = H
+      var c = cv.getContext('2d', { willReadFrequently: true }), f = fx.getContext('2d')
+      c.drawImage(img, 0, 0, W, H)
+      if (calm) return
+      var base = c.getImageData(0, 0, W, H).data
+      // where the water starts in each column: the stone bank on the left sits lower
+      var top = new Int16Array(W), Y = Math.round(H * .595)
+      for (var x = 0; x < W; x++) { var u = x / W; top[x] = u < .3 ? Math.round(H * (.69 - (u / .3) * .095)) : Y }
+      var WH = H - Y, A = new Float32Array(W * WH), B = new Float32Array(W * WH), out = c.createImageData(W, WH), o = out.data
+      function drop(px, py, s, rad) {
+        var yy = py - Y; rad = rad || 2
+        for (var j = -rad; j <= rad; j++) for (var i = -rad; i <= rad; i++) {
+          var X = px + i, Yw = yy + j; if (X < 1 || X >= W - 1 || Yw < 1 || Yw >= WH - 1 || py + j < top[X]) continue
+          var k = 1 - Math.sqrt(i * i + j * j) / (rad + 1); if (k > 0) A[Yw * W + X] += s * k
+        }
+      }
+      var parts = [], amb = 0
+      function step(t, dt) {
+        // ripples: classic two-buffer wave
+        for (var y = 1; y < WH - 1; y++) for (var x = 1; x < W - 1; x++) {
+          var i = y * W + x
+          B[i] = ((A[i - 1] + A[i + 1] + A[i - W] + A[i + W]) / 2 - B[i]) * .975
+        }
+        var tmp = A; A = B; B = tmp
+        for (y = 0; y < WH; y++) {
+          var sy = Y + y, d = y / WH, sw = Math.sin(sy * .35 + t * 1.8) * (.3 + d * 1.6)
+          for (x = 0; x < W; x++) {
+            var p = (y * W + x) * 4, si
+            if (sy < top[x]) { si = (sy * W + x) * 4 }
+            else {
+              var j = y * W + x, ddx = x > 0 && x < W - 1 ? A[j - 1] - A[j + 1] : 0, ddy = y > 0 && y < WH - 1 ? A[j - W] - A[j + W] : 0
+              var tx = Math.min(W - 1, Math.max(0, Math.round(x + ddx * .5 + sw))), ty = Math.min(H - 1, Math.max(top[x], Math.round(sy + ddy * .5)))
+              si = (ty * W + tx) * 4
+              var sh = ddx * .7
+              o[p] = Math.min(255, base[si] + sh); o[p + 1] = Math.min(255, base[si + 1] + sh); o[p + 2] = Math.min(255, base[si + 2] + sh); o[p + 3] = 255
+              continue
+            }
+            o[p] = base[si]; o[p + 1] = base[si + 1]; o[p + 2] = base[si + 2]; o[p + 3] = 255
+          }
+        }
+        c.putImageData(out, 0, Y)
+        // now and then the lake moves on its own
+        amb -= dt; if (amb < 0) { amb = .5 + Math.random() * 1.2; drop((Math.random() * W) | 0, Y + 8 + ((Math.random() * (WH - 16)) | 0), 60, 1) }
+        // petals and leaves
+        f.clearRect(0, 0, W, H)
+        for (var n = parts.length - 1; n >= 0; n--) {
+          var q = parts[n]
+          if (!q.floating) {
+            q.vy = Math.min(q.vy + 40 * dt * (W / 896), 75 * (W / 896)); q.x += (q.vx + Math.sin(t * 2.4 + q.ph) * 28 * (W / 896)) * dt; q.y += q.vy * dt; q.r += q.vr * dt
+            var lx = Math.max(0, Math.min(W - 1, q.x | 0))
+            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 2.4; drop(lx, q.y | 0, 120, 2) }
+          } else { q.life -= dt; q.x += 4 * dt; if (q.life <= 0) { parts.splice(n, 1); continue } }
+          f.save(); f.globalAlpha = q.floating ? Math.max(0, q.life / 2.4) * .9 : .95; f.translate(q.x, q.y); f.rotate(q.r); f.fillStyle = q.col
+          f.beginPath(); f.ellipse(0, 0, q.s, q.s * (q.leaf ? .42 : .62), 0, 0, Math.PI * 2); f.fill()
+          if (q.leaf) { f.strokeStyle = 'rgba(40,60,20,.5)'; f.lineWidth = .6; f.beginPath(); f.moveTo(-q.s, 0); f.lineTo(q.s, 0); f.stroke() }
+          f.restore()
+        }
+      }
+      function at(e) { var b = cv.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / b.width * W), Math.round((e.clientY - b.top) / b.height * H)] }
+      var lp = null
+      box.addEventListener('pointermove', function (e) {
+        var p = at(e)
+        if (lp) { var sp = Math.min(Math.hypot(p[0] - lp[0], p[1] - lp[1]), 30); if (p[1] > Y && p[0] >= 0 && p[0] < W && p[1] >= top[p[0]]) drop(p[0], p[1], 6 + sp * 3, 3) }
+        lp = p
+      })
+      box.addEventListener('pointerleave', function () { lp = null })
+      box.addEventListener('pointerdown', function (e) {
+        var p = at(e), x = p[0], y = p[1]; if (x < 0 || x >= W || y < 0 || y >= H) return
+        if (y >= top[x]) { drop(x, y, 420, 4); return }
+        // look at the area around the tap, so a branch or a gap between leaves still counts
+        var np = 0, ng = 0, R = Math.round(W / 90)
+        for (var j = -R; j <= R; j += 2) for (var i = -R; i <= R; i += 2) {
+          var X = x + i, Yy = y + j; if (X < 0 || X >= W || Yy < 0 || Yy >= H) continue
+          var k = (Yy * W + X) * 4, r = base[k], g = base[k + 1], b = base[k + 2]
+          if (r > 140 && r - g > 25 && b > g) np++; else if (g > r && g > b - 12 && g < 200) ng++
+        }
+        if (np + ng < 4) return
+        var pink = np >= ng
+        var cols = pink ? ['#f4a6c6', '#ee8fb5', '#f9c6da', '#e97aa6'] : ['#6f9a3a', '#89ad4a', '#557f2c', '#a3b85a']
+        for (var n = 0; n < 14; n++) parts.push({ x: x + (Math.random() - .5) * W / 22, y: y + (Math.random() - .5) * W / 40, vx: (Math.random() - .5) * 70, vy: Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - .5) * 4, ph: Math.random() * 6, s: (pink ? 4.5 : 5.5) * (W / 896) * (.7 + Math.random() * .6), col: cols[n % 4], leaf: !pink, land: Y + 6 + Math.random() * (H - Y - 12) })
+        if (parts.length > 220) parts.splice(0, parts.length - 220)
+      })
+      whileVisible(box, step)
+    })
+  }
 })()
