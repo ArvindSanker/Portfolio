@@ -130,14 +130,6 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .case-go span { transition: transform .25s var(--ease) }
 @media (hover: hover) and (pointer: fine) { .case-go:hover { color: var(--ac) } .case-go:hover span { transform: translateX(3px) } }
 
-/* the proof behind the tagline */
-.proof { padding: clamp(32px, 4vw, 56px); border-radius: var(--r); background: var(--fg); color: #eceae4 }
-.proof .lbl { color: #a7abb6 } .proof h2 { color: #fff }
-.proof-g { margin-top: 44px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 40px }
-.proof-g > div { padding-top: 18px; border-top: 1px solid rgba(255,255,255,.18) }
-.proof h3 { margin-bottom: 14px; font: 400 26px/1.2 var(--display); color: #fff }
-.proof ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 15px; line-height: 1.5; color: #c9ccd5 }
-.proof li b { display: block; color: #fff; font-weight: 600 }
 
 /* about */
 #about { padding-bottom: var(--sec) }
@@ -239,8 +231,8 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 /* each block settles in once as it arrives */
 .rv [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease), transform .7s var(--ease) }
 .rv [data-reveal].in { opacity: 1; transform: none }
-.rv .stats [data-reveal]:nth-child(2), .rv .proof-g [data-reveal]:nth-child(2), .rv .hob [data-reveal]:nth-child(2) { transition-delay: 60ms }
-.rv .stats [data-reveal]:nth-child(3), .rv .proof-g [data-reveal]:nth-child(3), .rv .hob [data-reveal]:nth-child(3) { transition-delay: 120ms }
+.rv .stats [data-reveal]:nth-child(2), .rv .hob [data-reveal]:nth-child(2) { transition-delay: 60ms }
+.rv .stats [data-reveal]:nth-child(3), .rv .hob [data-reveal]:nth-child(3) { transition-delay: 120ms }
 .rv .stats [data-reveal]:nth-child(4), .rv .hob [data-reveal]:nth-child(4) { transition-delay: 180ms }
 
 /* phones */

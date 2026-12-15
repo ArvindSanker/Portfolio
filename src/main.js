@@ -20,11 +20,6 @@
     { url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Cards on Checkout', meta: '02 · Razorpay Checkout · Product Designer II, 2023–26', title: 'Gift cards on checkout, when the balance isn\'t enough', out: '₹45 Cr+', outl: 'early GMV, beating the ₹38 Cr target.', img: 'w2', alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment', sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.' }
   ]
   var STATS = [['5 lakh+', 'users in the super app'], ['1 lakh+', 'users onboarded to stocks after launch'], ['15+', 'components in the design system I built'], ['3', 'modules I lead, guiding one designer']]
-  var PROOF = [
-    ['Builds', [['Responsive screen skill', 'A Claude Code skill that adapts one screen for web, tablet and mobile.'], ['Jira-to-Figma agent', 'Drafts small fixes from a ticket and prepares developer handoff.'], ['Gift card console front end', 'Built with Claude Code at Razorpay.']]],
-    ['Thinks', [['Equiti\'s design system', 'Built from scratch: 15+ components, now used by the whole design team.'], ['Systems over screens', 'Program-based ordering and split payment both replaced workarounds with a model.'], ['Trained for both sides', 'A Master of Computer Applications and a diploma in interaction design.']]],
-    ['Mentors', [['At Equiti', 'Lead design across 3 modules and guide a designer.'], ['10kDesigners', 'Designer in Residence for nine months.']]]
-  ]
   // recognition: [icon, title, where and when]
   var AWARDS = [
     ['cup', 'AI Hackathon, winner', 'Razorpay · 2025'],
@@ -67,7 +62,7 @@
       '<a class="pill" href="' + RESUME + '"' + EXT + '>Résumé</a></nav></div></header>' +
     '<main>' +
     '<section class="hero" id="hello-sec" aria-label="Introduction"><div class="wrap hero-t">' +
-      '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em>, <em>builds with AI</em> and <em>mentors designers</em>.</h1>' +
+      '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em> and <em>builds with AI</em>.</h1>' +
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
@@ -80,13 +75,11 @@
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
       '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
       '<div class="stats">' + STATS.map(function (s) { return '<div data-reveal><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' }).join('') + '</div></div></section>' +
-    '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + lbl('Skills') + '<h2 id="sk-h" data-reveal>What I work with</h2><div class="skills">' +
+    '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + '<h2 id="sk-h" data-reveal>Skills</h2><div class="skills">' +
       SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
     '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
     '<section class="sec wrap" id="awards" aria-labelledby="aw-h">' + lbl('Recognition') + '<h2 id="aw-h" class="vh">Recognition</h2><ul class="awards">' +
       AWARDS.map(function (a) { return '<li data-reveal><img class="aw-art" src="' + ART + 'aw-' + a[0] + '.webp" alt="" width="720" height="535" loading="lazy"><b>' + a[1] + '</b><span>' + a[2] + '</span></li>' }).join('') + '</ul></section>' +
-    '<section class="sec wrap" aria-labelledby="btm-h"><div class="proof">' + lbl('The proof behind the tagline') + '<h2 id="btm-h">Builds · thinks · mentors</h2><div class="proof-g">' +
-      PROOF.map(function (p) { return '<div data-reveal><h3>' + p[0] + '</h3><ul>' + p[1].map(function (i) { return '<li><b>' + i[0] + '</b>' + i[1] + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></div></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
       '<p>I\'m a designer who likes working out how something should work before deciding how it should look. I studied computer applications and interaction design side by side, which is probably why I can\'t look at a screen without asking what the system behind it is doing.</p>' +
       '<p>I finished my MCA in Coimbatore and started as a graphic designer at Orita Sinclair in Bengaluru in 2018, then moved to Simplilearn. Those years kept me busy with brand, print, motion graphics and the odd hand-coded web page, and taught me to make things read clearly.</p>' +
@@ -157,7 +150,7 @@
   function fitFold() {
     if (innerWidth <= 760) { scene.style.marginTop = ''; return }
     var H = innerWidth * 768 / 1792, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
-    var top = Math.min(Math.max(avail - H, T - .45 * H), T - .22 * H)
+    var top = Math.min(Math.max(avail - H, T - .45 * H), T - .19 * H)
     scene.style.marginTop = Math.round(top - T) + 'px'
   }
   fitFold(); addEventListener('resize', fitFold)
