@@ -211,12 +211,32 @@
         var q = (y * W + x) * 4, r = base[q], g = base[q + 1], bl = base[q + 2]
         if (r > 175 && r - g > 45 && bl > g) pinks.push(x, y); else if (g > r + 6 && g > bl + 10 && g < 170) greens.push(x, y)
       }
-      var WH = H - Y, A = new Float32Array(W * WH), B = new Float32Array(W * WH), out = c.createImageData(W, WH), o = out.data
+      // The pond is seen at a low angle, so the ripple simulation runs on a grid that is
+      // stretched in depth: a circle on the water reads as a flat ellipse on screen,
+      // flatter and smaller towards the far bank, as it does to the eye.
+      var WH = H - Y, SW = Math.ceil(W / 2), RM = new Float32Array(WH + 1), PP = new Float32Array(WH)
+      for (var y0 = 0; y0 < WH; y0++) { var dd = y0 / WH; PP[y0] = .16 + .2 * dd; RM[y0 + 1] = RM[y0] + 1 / (2 * PP[y0]) }
+      var SH = Math.ceil(RM[WH]) + 3, A = new Float32Array(SW * SH), B = new Float32Array(SW * SH)
+      var GX = new Float32Array(SW * SH), GY = new Float32Array(SW * SH), out = c.createImageData(W, WH), o = out.data
+      var R0 = new Int32Array(WH), RF = new Float32Array(WH)
+      for (y0 = 0; y0 < WH; y0++) { R0[y0] = Math.min(SH - 3, RM[y0] | 0); RF[y0] = RM[y0] - R0[y0] }
       function drop(px, py, st, rad) {
-        var yy = py - Y; rad = rad || 2
+        var yy = py - Y; if (yy < 0 || yy >= WH) return
+        var cx = px / 2, cy = RM[yy] + 1; rad = rad || 2
         for (var j = -rad; j <= rad; j++) for (var i = -rad; i <= rad; i++) {
-          var X = px + i, Yw = yy + j; if (X < 1 || X >= W - 1 || Yw < 1 || Yw >= WH - 1 || py + j < top[X]) continue
-          var kk = 1 - Math.sqrt(i * i + j * j) / (rad + 1); if (kk > 0) A[Yw * W + X] += st * kk
+          var X = Math.round(cx) + i, Yw = Math.round(cy) + j; if (X < 1 || X >= SW - 1 || Yw < 1 || Yw >= SH - 1) continue
+          var kk = 1 - Math.sqrt(i * i + j * j) / (rad + 1); if (kk > 0) A[Yw * SW + X] += st * kk * kk
+        }
+      }
+      var splash = []
+      function stone(x, y) {
+        drop(x, y, 260, 3)
+        setTimeout(function () { drop(x, y, -120, 2) }, 90)
+        setTimeout(function () { drop(x, y, 70, 1) }, 260)
+        var d = (y - Y) / WH, sc = (.5 + .7 * d) * k
+        for (var n = 0; n < 14; n++) {
+          var an = Math.random() * 6.3, sp = (18 + Math.random() * 34) * sc
+          splash.push({ x: x, y: y, z: 0, vx: Math.cos(an) * sp, vy: Math.sin(an) * sp * PP[Math.min(WH - 1, y - Y)] * 1.6, vz: (60 + Math.random() * 90) * sc, r: (.8 + Math.random() * 1.1) * sc, g: 260 * sc })
         }
       }
       var parts = [], amb = 0, fall = 1.5
@@ -236,28 +256,41 @@
       }
       function from(list) { var i = ((Math.random() * list.length / 2) | 0) * 2; return [list[i], list[i + 1]] }
       function step(t, dt) {
-        for (var y = 1; y < WH - 1; y++) for (var x = 1; x < W - 1; x++) {
-          var i = y * W + x
-          B[i] = ((A[i - 1] + A[i + 1] + A[i - W] + A[i + W]) / 2 - B[i]) * .975
+        var i, x, y
+        for (y = 1; y < SH - 1; y++) for (x = 1; x < SW - 1; x++) {
+          i = y * SW + x
+          B[i] = ((A[i - 1] + A[i + 1] + A[i - SW] + A[i + SW]) / 2 - B[i]) * .978
         }
         var tmp = A; A = B; B = tmp
+        for (i = SW; i < SW * (SH - 1); i++) { GX[i] = A[i + 1] - A[i - 1]; GY[i] = A[i + SW] - A[i - SW] }
         for (y = 0; y < WH; y++) {
           var sy = Y + y, d = y / WH, sw = Math.sin(sy * .32 + t * 1.6) * (.25 + d * 1.4)
+          var r0 = R0[y] * SW, fr = RF[y], pp = PP[y], dsp = .35 + d * .5
           for (x = 0; x < W; x++) {
             var p = (y * W + x) * 4
             if (sy < top[x]) { o[p + 3] = 0; continue }
-            var j = y * W + x, ddx = x > 0 && x < W - 1 ? A[j - 1] - A[j + 1] : 0, ddy = y > 0 && y < WH - 1 ? A[j - W] - A[j + W] : 0
-            var tx = Math.min(W - 1, Math.max(0, Math.round(x + ddx * .5 + sw))), ty = Math.min(H - 1, Math.max(top[x], Math.round(sy + ddy * .5)))
-            var si = (ty * W + tx) * 4, sh = ddx * .7
-            o[p] = Math.min(255, base[si] + sh); o[p + 1] = Math.min(255, base[si + 1] + sh); o[p + 2] = Math.min(255, base[si + 2] + sh); o[p + 3] = 255
+            var c0 = x >> 1, fc = (x & 1) * .5, a = r0 + c0, b = a + SW
+            var gx = (GX[a] * (1 - fc) + GX[a + 1] * fc) * (1 - fr) + (GX[b] * (1 - fc) + GX[b + 1] * fc) * fr
+            var gy = (GY[a] * (1 - fc) + GY[a + 1] * fc) * (1 - fr) + (GY[b] * (1 - fc) + GY[b + 1] * fc) * fr
+            var tx = Math.min(W - 1, Math.max(0, Math.round(x + gx * dsp + sw))), ty = Math.min(H - 1, Math.max(top[x], Math.round(sy + gy * pp * dsp * 2.2)))
+            // slopes tilted towards the viewer catch the sky; the far side of each ring goes darker
+            var si = (ty * W + tx) * 4, sh = -gy * .55 * (.6 + d) + gx * .12
+            o[p] = Math.min(255, base[si] + sh); o[p + 1] = Math.min(255, base[si + 1] + sh); o[p + 2] = Math.min(255, base[si + 2] + sh * 1.1); o[p + 3] = 255
           }
         }
         c.putImageData(out, 0, Y)
         // the pond stirs a little on its own
-        amb -= dt; if (amb < 0) { amb = .6 + Math.random() * 1.2; drop((Math.random() * W) | 0, Y + 6 + ((Math.random() * (WH - 12)) | 0), 50, 1) }
+        amb -= dt; if (amb < 0) { amb = .6 + Math.random() * 1.2; drop((Math.random() * W) | 0, Y + 6 + ((Math.random() * (WH - 12)) | 0), 40, 1) }
         // now and then a flower or a leaf lets go
         fall -= dt; if (fall < 0) { fall = 1 + Math.random() * 1.8; var lf = Math.random() < .3, L = lf ? greens : pinks; if (L.length) { var at0 = from(L); spawn(at0[0], at0[1], lf) } }
         f.clearRect(0, 0, W, H)
+        // a thrown stone throws up a crown of droplets that fall back onto the surface
+        for (var m = splash.length - 1; m >= 0; m--) {
+          var s2 = splash[m]; s2.vz -= s2.g * dt; s2.z += s2.vz * dt; s2.x += s2.vx * dt; s2.y += s2.vy * dt
+          if (s2.z <= 0 && s2.vz < 0) { splash.splice(m, 1); drop(s2.x | 0, s2.y | 0, 14, 1); continue }
+          f.globalAlpha = .85; f.fillStyle = '#eef3f7'; f.beginPath(); f.arc(s2.x, s2.y - s2.z, s2.r, 0, 6.3); f.fill()
+        }
+        f.globalAlpha = 1
         if (!spr.complete) return
         for (var n = parts.length - 1; n >= 0; n--) {
           var q = parts[n]
@@ -270,7 +303,7 @@
             q.y += q.vt * k * (q.leaf ? .45 + .55 * Math.abs(Math.cos(q.age * q.w + q.ph)) : 1) * Math.min(1, q.age * 2) * dt
             q.r += (q.leaf ? sw2 * 1.4 : q.vr) * dt; q.fl += q.vf * dt
             var lx = Math.max(0, Math.min(W - 1, q.x | 0))
-            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 6 + Math.random() * 3; q.max = q.life; q.fl = 0; drop(lx, q.y | 0, 70, 2) }
+            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 6 + Math.random() * 3; q.max = q.life; q.fl = 0; drop(lx, q.y | 0, 55, 1) }
           } else {
             q.life -= dt; if (q.life <= 0) { parts.splice(n, 1); continue }
             q.x += (4 + Math.sin(q.age * .7 + q.ph) * 3) * k * dt; q.y += .5 * k * dt; q.r += Math.sin(q.age * .5 + q.ph) * .12 * dt
@@ -292,13 +325,13 @@
       var lp = null
       box.addEventListener('pointermove', function (e) {
         var p = at(e)
-        if (lp) { var sp = Math.min(Math.hypot(p[0] - lp[0], p[1] - lp[1]), 30); if (p[1] > Y && p[0] >= 0 && p[0] < W && p[1] < H && p[1] >= top[p[0]]) drop(p[0], p[1], 6 + sp * 3, 3) }
+        if (lp) { var sp = Math.min(Math.hypot(p[0] - lp[0], p[1] - lp[1]), 30); if (p[1] > Y && p[0] >= 0 && p[0] < W && p[1] < H && p[1] >= top[p[0]]) drop(p[0], p[1], 4 + sp * 2.2, 2) }
         lp = p
       })
       box.addEventListener('pointerleave', function () { lp = null })
       box.addEventListener('pointerdown', function (e) {
         var p = at(e), x = p[0], y = p[1]; if (x < 0 || x >= W || y < 0 || y >= H) return
-        if (y >= top[x]) { drop(x, y, 420, 4); return }
+        if (y >= top[x]) { stone(x, y); return }
         var np = 0, ng = 0, R = Math.round(W / 90)
         for (var j = -R; j <= R; j += 2) for (var i = -R; i <= R; i += 2) {
           var X = x + i, Yy = y + j; if (X < 0 || X >= W || Yy < 0 || Yy >= H) continue
