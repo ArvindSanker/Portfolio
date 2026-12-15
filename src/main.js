@@ -33,7 +33,12 @@
     ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']]
   ]
   // career as a metro line, oldest stop first: [year, where, role]
-  var ROUTE = [['2015–18', 'Kumaraguru College', 'Master of Computer Applications'], ['2018', 'Orita Sinclair', 'Graphic designer, diploma in interaction design'], ['2019', 'Simplilearn', 'Senior graphic and motion designer'], ['2021', 'Razorpay', 'Senior communication designer'], ['2023', 'Razorpay', 'Product Designer II, gift cards'], ['2026', 'Equiti Group', 'Senior product designer']]
+  var ROUTE = [['2015–18', '3 yrs', 'Kumaraguru College', 'Master of Computer Applications'], ['2018', '1 yr 2 mos', 'Orita Sinclair', 'Graphic designer, diploma in interaction design'], ['2019', '1 yr 11 mos', 'Simplilearn', 'Senior graphic and motion designer'], ['2021', '2 yrs 7 mos', 'Razorpay', 'Senior communication designer', 'Promoted 2022'], ['2023', '2 yrs 9 mos', 'Razorpay', 'Product Designer II, gift cards'], ['2026', since(2026, 7), 'Equiti Group', 'Senior product designer']]
+  function since(y, m) {
+    var d = new Date(), n = (d.getFullYear() - y) * 12 + d.getMonth() + 1 - m + 1, a = Math.floor(n / 12), b = n % 12
+    if (n < 1) return 'Since ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + y
+    return (a ? a + (a > 1 ? ' yrs' : ' yr') : '') + (a && b ? ' ' : '') + (b ? b + (b > 1 ? ' mos' : ' mo') : '') + ' so far'
+  }
   var H = [
     ['hob-kit', 'Weekday evenings', 'Football', 'I play on the left wing, and I have stuck with Manchester United through every high and every long season. Ronaldo is the greatest of all time, and I am always up for that argument.'],
     ['hob-pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
@@ -88,7 +93,7 @@
       '<figure class="polaroid"><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div>' +
       '<div class="route" id="route"><p class="lbl">The route so far</p>' +
         '<div class="zones" aria-hidden="true"><span class="z1">Coimbatore</span><span class="z2">Bengaluru</span></div>' +
-        '<div class="rw"><ol class="stops" aria-label="Career, oldest first">' + ROUTE.map(function (r, i) { var last = i === ROUTE.length - 1; return '<li style="--i:' + i + '"' + (last ? ' class="now" aria-current="step"' : '') + '><span class="yr">' + r[0] + '</span><span class="dot" aria-hidden="true"></span><b>' + r[1] + '</b><span class="rl">' + r[2] + (last ? '<i>Now</i>' : '') + '</span></li>' }).join('') + '</ol>' +
+        '<div class="rw"><ol class="stops" aria-label="Career, oldest first">' + ROUTE.map(function (r, i) { var last = i === ROUTE.length - 1; return '<li style="--i:' + i + '"' + (last ? ' class="now" aria-current="step"' : '') + '><span class="yr">' + r[0] + '</span><span class="dur">' + r[1] + '</span><span class="dot" aria-hidden="true"></span><b>' + r[2] + '</b><span class="rl">' + r[3] + (r[4] ? '<em>' + r[4] + '</em>' : '') + (last ? '<i>Now</i>' : '') + '</span></li>' }).join('') + '</ol>' +
         '<img class="rt" src="' + ART + 'route-train.webp" alt="" width="568" height="83" aria-hidden="true"></div></div></section>' +
     '<section class="band" id="off" aria-labelledby="off-h"><div class="wrap">' + lbl('Off the clock') + '<h2 id="off-h" class="sm">When I\'m not designing</h2><ul class="hob">' +
       H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +

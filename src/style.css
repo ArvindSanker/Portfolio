@@ -150,6 +150,8 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .stops .yr { font: 400 22px/1.1 var(--display); color: var(--fg); font-variant-numeric: tabular-nums }
 .stops b { font: 600 15px/1.3 var(--text); color: var(--fg) }
 .stops .rl { font-size: 13.5px; line-height: 1.45; color: var(--mute) }
+.stops .dur { margin-top: -2px; font-size: 12.5px; color: var(--mute); letter-spacing: .01em }
+.stops .rl em { display: block; width: max-content; margin: 10px auto 0; padding: 2px 9px; border: 1px solid var(--line2); border-radius: 999px; color: var(--body); font: 500 11.5px/1.4 var(--text); font-style: normal }
 .stops .rl i { display: block; width: max-content; margin: 10px auto 0; padding: 3px 10px; border-radius: 999px; background: var(--ac); color: #fff; font: 600 11px/1.4 var(--text); font-style: normal; letter-spacing: .06em; text-transform: uppercase }
 .stops .now .yr { color: var(--ac) }
 .route.go .stops .dot, .route.done .stops .dot { border-color: var(--ac) }
@@ -166,8 +168,9 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
   .stops li:not(:last-child)::after { content: ''; position: absolute; z-index: -1; left: 6px; top: 12px; bottom: -34px; width: 4px; border-radius: 2px; background: var(--line2); transition: background .3s; transition-delay: calc(.2s + var(--i) * .5s) }
   .route.go .stops li::after, .route.done .stops li::after { background: var(--ac) }
   .stops li { grid-template-columns: 16px minmax(0, 1fr); justify-items: start; column-gap: 18px; row-gap: 2px; padding: 0; text-align: left }
-  .stops .dot { grid-row: 1 / 4; margin: 3px 0 0 0 }
-  .stops .yr, .stops b, .stops .rl { grid-column: 2 } .stops .yr { font-size: 19px }
+  .stops .dot { grid-row: 1 / 5; margin: 3px 0 0 0 }
+  .stops .yr, .stops .dur, .stops b, .stops .rl { grid-column: 2 } .stops .dur { margin: 0 0 4px }
+  .stops .rl em { display: inline-block; margin: 0 0 0 8px; vertical-align: 1px } .stops .yr { font-size: 19px }
   .stops .rl i { display: inline-block; margin: 0 0 0 8px; vertical-align: 1px }
 }
 .polaroid { position: relative; flex: 0 0 248px; margin: 8px 24px 0 auto; padding: 12px 12px 40px; background: #fbf6ec; border: 1px solid rgba(20,22,28,.55); outline: 1px solid rgba(20,22,28,.18); outline-offset: -6px; isolation: isolate }
