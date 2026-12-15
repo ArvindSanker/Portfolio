@@ -70,12 +70,8 @@
       '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em> and <em>builds with AI</em>.</h1>' +
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
-      '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama: a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river, with a train on the bridge, a metro and drifting clouds"><div class="plate">' +
-        '<img class="pl" src="' + ART + 'hero-plate.webp" width="1792" height="768" alt="" fetchpriority="high">' +
-        '<div class="sky">' + [['c1', 1], ['c2', 2], ['c3', 1], ['c4', 2], ['c5', 3]].map(function (c) { return '<i class="cl ' + c[0] + '"><img src="' + ART + 'cloud-' + c[1] + '.webp" alt=""></i>' }).join('') + '</div>' +
-        '<canvas class="water" width="1190" height="281"></canvas>' +
-        '<div class="bridge"><img class="train" src="' + ART + 'train.webp" alt=""></div>' +
-      '</div></div>' +
+      '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. The sun sets behind the hills, the moon rises, and lamps come on along the temple, the bridge and the traffic under the metro.">' +
+        '<video class="hv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
       '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
@@ -145,46 +141,66 @@
   }
   function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
 
-  // Hero: the metro stands on the viaduct (painted in); the train and clouds move with CSS; the river shimmers on a canvas.
+  // Hero: a painted film of the three cities from sunset to moonrise. It plays once and rests on the night.
+  // The band above the film takes the colour of the film's own sky, and the headline turns light as the sky darkens.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
-    // the panorama fills the rest of the first screen; the scene's height sizes and crops the painting (see .plate)
-    if (window.ResizeObserver) new ResizeObserver(function (es) { scene.style.setProperty('--sh', es[0].contentRect.height + 'px') }).observe(scene)
-  // desktop: the full painting fits the first screen; the headline overlaps as much plain sky as it needs (never past the mountains)
-  var hero = $('#hello-sec'), ht = $('.hero-t')
-  function fitFold() {
-    if (innerWidth <= 760) { scene.style.marginTop = ''; return }
-    var H = innerWidth * 768 / 1792, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
-    var top = Math.min(Math.max(avail - H, T - .45 * H), T - .19 * H)
-    scene.style.marginTop = Math.round(top - T) + 'px'
-  }
-  fitFold(); addEventListener('resize', fitFold)
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFold)
-    if (calm) { scene.classList.add('still'); return }
-    new IntersectionObserver(function (es) { scene.classList.toggle('paused', !es[0].isIntersecting) }).observe(scene)
-    var cv = $('.water', scene), ctx = cv.getContext('2d'), plate = $('.pl', scene), mask = new Image()
-    mask.src = ART + 'hero-water.png'
-    var W = 1190, H = 281, Y0 = 487
-    loaded(plate, function () { loaded(mask, function () {
-      scene.classList.add('live')
-      whileVisible(scene, function (t) {
-        ctx.globalCompositeOperation = 'source-over'
-        ctx.clearRect(0, 0, W, H)
-        for (var r = 0; r < H; r++) {
-          var d = r / H, y = Y0 + r
-          // small far ripples, wider near ones: two slow waves at different speeds
-          var dx = Math.sin(y * .23 + t * 1.6) * (.4 + d * 2.4) + Math.sin(y * .061 - t * .7) * (.3 + d * 1.6)
-          var dy = Math.sin(y * .5 + t * 2.1) * d * .9
-          ctx.drawImage(plate, dx + 2, y + dy, W, 1, 0, r, W, 1)
-        }
-        // a soft band of light drifting across the surface
-        var gx = ((t * 18) % (W + 600)) - 300, g = ctx.createLinearGradient(gx - 260, 0, gx + 260, 0)
-        g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(.5, 'rgba(255,255,255,.07)'); g.addColorStop(1, 'rgba(255,255,255,0)')
-        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
-        ctx.globalCompositeOperation = 'destination-in'
-        ctx.drawImage(mask, 0, 0)
-      })
-    }) })
+    var hero = $('#hello-sec'), ht = $('.hero-t'), v = $('.hv', scene)
+    var phone = matchMedia('(max-width: 760px)'), AR = 1920 / 824, PAR = 720 / 1280
+    function pick() {
+      var small = phone.matches, big = innerWidth * (devicePixelRatio || 1) > 1400
+      var name = small ? 'hero-dusk-phone' : 'hero-dusk'
+      v.poster = ART + name + (calm ? '-end' : '-start') + '.webp'
+      if (calm) return
+      var src = ART + (small ? 'hero-dusk-phone' : big ? 'hero-dusk' : 'hero-dusk-1280') + '.mp4'
+      if (v.dataset.src === src) return
+      var at = v.currentTime || 0; v.dataset.src = src; v.src = src
+      v.addEventListener('loadedmetadata', function () { if (at) v.currentTime = Math.min(at, v.duration - .05) }, { once: true })
+      if (vis) v.play().catch(function () {})
+    }
+    // desktop: the whole film fits the first screen and the headline sits in its sky, never on the mountains
+    function fitFold() {
+      if (phone.matches) {
+        // phones: the moon rises in the top-left of the sky, so the film starts low enough to keep it clear of the words
+        // the moon rises in the top-left of the sky; the film starts so the moon clears the button
+        var Hp = innerWidth / PAR, Tp = ht.offsetHeight
+        scene.style.marginTop = Math.round(10 - .083 * Hp) + 'px'
+        return
+      }
+      var H = innerWidth / AR, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
+      var top = Math.min(Math.max(avail - H, T - .22 * H), T - .08 * H)
+      scene.style.marginTop = Math.round(top - T) + 'px'
+    }
+    // sample the top of the film for the band's colour; light text once the sky is dark
+    var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true }), lastS = 0
+    cv.width = 8; cv.height = 1
+    function sample() {
+      if (!v.videoWidth) return
+      try {
+        cx.drawImage(v, 0, 0, v.videoWidth, Math.max(2, v.videoHeight * .02), 0, 0, 8, 1)
+        var d = cx.getImageData(0, 0, 8, 1).data, r = 0, g = 0, b = 0
+        for (var i = 0; i < 32; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2] }
+        r = Math.round(r / 8); g = Math.round(g / 8); b = Math.round(b / 8)
+        hero.style.setProperty('--sky', 'rgb(' + r + ',' + g + ',' + b + ')')
+        hero.classList.toggle('night', (.2126 * r + .7152 * g + .0722 * b) / 255 < .5)
+      } catch (e) {}
+    }
+    var vis = true
+    pick(); fitFold()
+    addEventListener('resize', function () { pick(); fitFold() })
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFold)
+    if (calm) {
+      var im = new Image(); im.onload = function () { cx.drawImage(im, 0, 0, im.width, Math.max(2, im.height * .02), 0, 0, 8, 1); var d = cx.getImageData(0, 0, 8, 1).data; hero.style.setProperty('--sky', 'rgb(' + d[0] + ',' + d[1] + ',' + d[2] + ')'); hero.classList.add('night') }
+      im.src = v.poster; return
+    }
+    v.addEventListener('loadeddata', sample); v.addEventListener('seeked', sample)
+    v.addEventListener('ended', function () { sample(); scene.classList.add('done') })
+    ;(function loop(t) { requestAnimationFrame(loop); if (!v.paused && t - lastS > 120) { lastS = t; sample() } })(0)
+    new IntersectionObserver(function (es) {
+      vis = es[0].isIntersecting
+      if (vis && !v.ended) v.play().catch(function () {}); else if (!vis) v.pause()
+    }).observe(scene)
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (vis && !v.ended) v.play().catch(function () {}) })
   }
 
   // Say hello: Cubbon Park at dusk, one painted panorama shown whole (never cropped). The pond's reflections ripple

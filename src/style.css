@@ -55,49 +55,29 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .hero h1 em { font: italic 400 1.1em/1 var(--display); letter-spacing: -.02em; color: var(--fg) }
 .hero .lede { margin: clamp(14px, 2.4svh, 22px) auto 0; max-width: 34em; color: var(--body); font-size: 19px }
 .ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(20px, 3.4svh, 32px) }
-.scene { position: relative; flex: 1 1 auto; min-height: 200px; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 14%); mask: linear-gradient(transparent, #000 14%) }
-/* the painting keeps its proportions; when the fold is short it loses a little sky and mostly river, so the landmarks stay */
-.plate { --pw: max(100%, 880px, var(--sh, 0px) * 1792 / 768); position: absolute; width: var(--pw); top: min(0px, (var(--sh, 0px) - var(--pw) * 768 / 1792) * .3); left: 50%; translate: -50% 0; aspect-ratio: 1792 / 768 }
-.plate > * { position: absolute }
-.pl { inset: 0; width: 100%; height: 100% }
-/* desktop and tablet: the whole painting, edge to edge, never cropped; the headline sits in its plain sky */
-@media (min-width: 761px) {
-  .hero { display: block; min-height: 0 }
-  .hero-t { position: relative; z-index: 2; padding-bottom: 0 }
-  .hero h1 { font-size: clamp(34px, min(4.2vw, 6.4svh), 68px) }
-  .scene { flex: none; min-height: 0; aspect-ratio: 1792 / 768; margin-top: calc(-100vw * 768 / 1792 * .3); -webkit-mask: linear-gradient(transparent, #000 22%); mask: linear-gradient(transparent, #000 22%) }
-  .plate { inset: 0; width: 100%; top: 0; left: 0; translate: none }
+.scene { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 720 / 1280; -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%) }
+.hv { display: block; width: 100%; height: 100%; object-fit: cover }
+/* the band above the film wears the film's own sky; the headline turns light as night falls */
+.hero { --sky: #cddff0; display: block; min-height: 0; background-color: var(--sky); transition: background-color .5s linear }
+.hero-t { position: relative; z-index: 2; padding-bottom: 0 }
+.hero h1, .hero h1 em, .hero .lede { transition: color .9s ease, text-shadow .9s ease }
+.hero.night h1 { color: #fbf3e1; text-shadow: 0 1px 24px rgba(8, 14, 38, .45) }
+.hero.night h1 em { color: #f4d9a6 }
+.hero.night .lede { color: rgba(251, 243, 225, .84); text-shadow: 0 1px 16px rgba(8, 14, 38, .5) }
+.hero .btn { transition: background-color .9s ease, border-color .9s ease, color .9s ease }
+.hero.night .btn { background: #fbf3e1; border-color: #fbf3e1; color: var(--fg) }
+@media (max-width: 760px) {
+  .hero-t { padding-top: 22px }
+  .hero h1 { font-size: clamp(28px, 8vw, 34px); line-height: 1.04 }
+  .hero .lede { margin-top: 10px; font-size: 15px }
+  .hero .ctas { margin-top: 16px }
+  .hero .btn { min-height: 48px; padding: 0 22px; font-size: 15px }
 }
-/* clouds drift across the sky and pass behind the temple tower and the hills */
-.sky { inset: 0; -webkit-mask: url(../work/art/hero-sky.png) 0 0 / 100% 100% no-repeat; mask: url(../work/art/hero-sky.png) 0 0 / 100% 100% no-repeat; pointer-events: none }
-.cl { position: absolute; left: -30%; display: block; animation: drift var(--t) linear infinite; animation-delay: var(--dl) }
-.cl img { width: 100% }
-.c1 { top: 9.5%; width: 22%; --t: 46s; --dl: -10s; --a: 20%; --b: 46% }
-.c2 { top: 19%; width: 17%; --t: 38s; --dl: -27s; --a: 50%; --b: 26% }
-.c3 { top: 10%; width: 20%; --t: 58s; --dl: -40s; --a: 30%; --b: 50% }
-.c4 { top: 25%; width: 13%; --t: 32s; --dl: -5s; --a: 44%; --b: 58% }
-.c1, .c2, .c3, .c4 { animation-name: mist }
-.c5 { top: 6%; width: 8%; --t: 190s; --dl: -95s; opacity: .8 }
-/* low cloud forms in the valley, drifts, then thins away, like a timelapse */
-@keyframes mist { 0% { left: var(--a); opacity: 0 } 18% { opacity: .88 } 78% { opacity: .88 } 100% { left: var(--b); opacity: 0 } }
-@keyframes drift { to { left: 110% } }
-/* low clouds are flattened banks that slowly swell and thin as they cross */
-.cl img { animation: breathe 13s ease-in-out infinite alternate; transform-origin: 50% 100% }
-.c1 img, .c2 img, .c3 img, .c4 img { --sy: .46 }
-.c2 img { animation-duration: 10s } .c3 img { animation-duration: 16s } .c4 img { animation-duration: 9s }
-@keyframes breathe { from { transform: scale(.95, calc(var(--sy, 1) * .9)); opacity: .75 } to { transform: scale(1.06, calc(var(--sy, 1) * 1.08)); opacity: 1 } }
-/* the river: a canvas copy of the water that shimmers */
-.water { left: 0; top: 63.41%; width: 66.41%; height: 36.59%; opacity: 0; transition: opacity 1s }
-.scene.live .water { opacity: 1 }
-/* the train crosses the bridge, hidden by the trees at both ends */
-.bridge { left: 38.3%; top: 48.6%; width: 26.2%; height: 4%; overflow: hidden }
-.train { position: absolute; bottom: 0; left: 100%; width: 64%; animation: train 30s linear infinite }
-@keyframes train { 0% { left: 100% } 72% { left: -66% } 100% { left: -66% } }
-.scene.paused * { animation-play-state: paused }
-.scene.still .cl, .scene.still .cl img, .scene.still .train { animation: none }
-.scene.still .cl img { transform: scaleY(var(--sy, 1)) }
-.scene.still .c1 { left: 36% } .scene.still .c2 { left: 52% } .scene.still .c3 { left: 24% } .scene.still .c4 { left: 66% } .scene.still .c5 { left: 72% }
-.scene.still .train { left: 18% }
+/* desktop and tablet: the whole film, edge to edge, never cropped; the headline sits in its plain sky */
+@media (min-width: 761px) {
+  .hero h1 { font-size: clamp(34px, min(4.2vw, 6.4svh), 68px) }
+  .scene { aspect-ratio: 1920 / 824; -webkit-mask: linear-gradient(transparent, #000 16%); mask: linear-gradient(transparent, #000 16%) }
+}
 
 /* white bands: Now and Off the clock */
 .band { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line) }
