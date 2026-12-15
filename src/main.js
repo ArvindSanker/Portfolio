@@ -71,7 +71,7 @@
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. The sun sets behind the hills, the moon rises, and lamps come on along the temple, the bridge and the traffic under the metro.">' +
-        '<video class="hv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
+        '<video class="hv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><img class="dawn" alt="" aria-hidden="true"></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
       '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
@@ -141,7 +141,8 @@
   }
   function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
 
-  // Hero: a painted film of the three cities from sunset to moonrise. It plays once and rests on the night.
+  // Hero: a painted film of the three cities from sunset to moonrise. After a moment of night, dawn breaks
+  // (the first frame fades back in) and the day plays again, on a loop.
   // The band above the film takes the colour of the film's own sky, and the headline turns light as the sky darkens.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
@@ -181,11 +182,24 @@
         var d = cx.getImageData(0, 0, 8, 1).data, r = 0, g = 0, b = 0
         for (var i = 0; i < 32; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2] }
         r = Math.round(r / 8); g = Math.round(g / 8); b = Math.round(b / 8)
+        if (v.currentTime < .4 && !daySky) daySky = 'rgb(' + r + ',' + g + ',' + b + ')'
         hero.style.setProperty('--sky', 'rgb(' + r + ',' + g + ',' + b + ')')
         hero.classList.toggle('night', (.2126 * r + .7152 * g + .0722 * b) / 255 < .5)
       } catch (e) {}
     }
-    var vis = true
+    var vis = true, daySky = '', dawnDue = false, dawn = $('.dawn', scene)
+    function sunrise() {
+      if (!vis || document.hidden) { dawnDue = true; return }
+      dawnDue = false
+      dawn.src = v.poster; dawn.classList.add('up')
+      if (daySky) hero.style.setProperty('--sky', daySky)
+      hero.classList.remove('night'); scene.classList.remove('done')
+      setTimeout(function () {
+        v.currentTime = 0
+        v.play().catch(function () {})
+        setTimeout(function () { dawn.classList.remove('up') }, 400)
+      }, 2800)
+    }
     pick(); fitFold()
     addEventListener('resize', function () { pick(); fitFold() })
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFold)
@@ -194,13 +208,13 @@
       im.src = v.poster; return
     }
     v.addEventListener('loadeddata', sample); v.addEventListener('seeked', sample)
-    v.addEventListener('ended', function () { sample(); scene.classList.add('done') })
+    v.addEventListener('ended', function () { sample(); scene.classList.add('done'); setTimeout(sunrise, 3500) })
     ;(function loop(t) { requestAnimationFrame(loop); if (!v.paused && t - lastS > 120) { lastS = t; sample() } })(0)
     new IntersectionObserver(function (es) {
       vis = es[0].isIntersecting
-      if (vis && !v.ended) v.play().catch(function () {}); else if (!vis) v.pause()
+      if (vis && dawnDue) sunrise(); else if (vis && !v.ended) v.play().catch(function () {}); else if (!vis) v.pause()
     }).observe(scene)
-    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (vis && !v.ended) v.play().catch(function () {}) })
+    document.addEventListener('visibilitychange', function () { if (document.hidden) v.pause(); else if (vis && dawnDue) sunrise(); else if (vis && !v.ended) v.play().catch(function () {}) })
   }
 
   // Say hello: Cubbon Park at dusk, one painted panorama shown whole (never cropped). The pond's reflections ripple
