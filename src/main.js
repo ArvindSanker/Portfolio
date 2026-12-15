@@ -107,7 +107,7 @@
         (WA ? '<div><dt>WhatsApp</dt><dd><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>Send a message</a></dd></div>' : '') +
         '<div><dt>Elsewhere</dt><dd class="links">' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + '</a>' }).join('<span aria-hidden="true">·</span>') + '</dd></div>' +
       '</dl></div>' +
-      '<div class="lake" id="lake"><div class="lake-in"><canvas class="lk" aria-hidden="true"></canvas><canvas class="lk-fx" aria-hidden="true"></canvas></div></div>' +
+      '<div class="lake" id="lake"><div class="lake-in"><video class="lk-v" muted loop playsinline disablepictureinpicture preload="none" poster="' + ART + 'lake-still.webp" aria-hidden="true" tabindex="-1"><source src="' + ART + 'lake-loop-sm.mp4" type="video/mp4" media="(max-width: 900px)"><source src="' + ART + 'lake-loop.mp4" type="video/mp4"></video><canvas class="lk-fx" aria-hidden="true"></canvas></div></div>' +
       '<p class="wrap lake-cap"><i>A Bengaluru lake at dusk.</i> ' + (matchMedia('(hover: hover)').matches ? 'Move over the water, or click a tree.' : 'Drag across the water, or tap a tree.') + '</p>' +
       '<div class="foot-b"><div class="wrap"><span>© 2026 Arvind Sanker</span><a href="#hello-sec">Back to top ↑</a></div></div></footer>'
 
@@ -189,85 +189,75 @@
     }) })
   }
 
-  // Say hello: a lake at dusk you can play with. Ripples follow the pointer; tapping a tree drops petals or leaves.
+  // Say hello: a looping painted video of a Bengaluru lake at dusk. Moving over the water leaves rings;
+  // tapping a tree drops petals or leaves, which land with a ring and float away. Drawn on a canvas over the video.
   function initLake() {
     var box = $('#lake'); if (!box) return
-    var cv = $('.lk', box), fx = $('.lk-fx', box), img = new Image()
-    img.src = ART + 'lake.webp'
-    img.addEventListener('load', function () {
+    var vid = $('.lk-v', box), fx = $('.lk-fx', box), img = new Image()
+    // the video only loads and plays while the footer is near or on screen; with reduced motion it never plays (the poster stays)
+    if (vid && !calm) {
+      new IntersectionObserver(function (es) {
+        if (es[0].isIntersecting) { if (vid.preload !== 'auto') { vid.preload = 'auto'; vid.load() } var pr = vid.play(); if (pr && pr.catch) pr.catch(function () {}) }
+        else vid.pause()
+      }, { rootMargin: '200px 0px' }).observe(box)
+      document.addEventListener('visibilitychange', function () { if (document.hidden) vid.pause() })
+    }
+    img.src = ART + 'lake-still.webp'
+    loaded(img, function () {
       var big = box.clientWidth * (devicePixelRatio || 1) > 1300
-      var W = big ? 1344 : 896, H = Math.round(W * 768 / 1792)
-      cv.width = fx.width = W; cv.height = fx.height = H
-      var c = cv.getContext('2d', { willReadFrequently: true }), f = fx.getContext('2d')
-      c.drawImage(img, 0, 0, W, H)
+      var W = big ? 1344 : 896, H = Math.round(W * img.naturalHeight / img.naturalWidth)
+      fx.width = W; fx.height = H
+      var s = document.createElement('canvas'); s.width = W; s.height = H
+      var sc = s.getContext('2d', { willReadFrequently: true }); sc.drawImage(img, 0, 0, W, H)
+      var base = sc.getImageData(0, 0, W, H).data, f = fx.getContext('2d')
       if (calm) return
-      var base = c.getImageData(0, 0, W, H).data
       // where the water starts in each column: the stone bank on the left sits lower
-      var top = new Int16Array(W), Y = Math.round(H * .595)
-      for (var x = 0; x < W; x++) { var u = x / W; top[x] = u < .3 ? Math.round(H * (.69 - (u / .3) * .095)) : Y }
-      var WH = H - Y, A = new Float32Array(W * WH), B = new Float32Array(W * WH), out = c.createImageData(W, WH), o = out.data
-      function drop(px, py, s, rad) {
-        var yy = py - Y; rad = rad || 2
-        for (var j = -rad; j <= rad; j++) for (var i = -rad; i <= rad; i++) {
-          var X = px + i, Yw = yy + j; if (X < 1 || X >= W - 1 || Yw < 1 || Yw >= WH - 1 || py + j < top[X]) continue
-          var k = 1 - Math.sqrt(i * i + j * j) / (rad + 1); if (k > 0) A[Yw * W + X] += s * k
-        }
+      var top = new Int16Array(W), Y = Math.round(H * .565)
+      for (var x = 0; x < W; x++) { var u = x / W; top[x] = u < .28 ? Math.round(H * (.672 - (u / .28) * .107)) : Y }
+      var parts = [], rings = []
+      // a ring on the water: flattened by perspective, bigger and softer the closer it is
+      function drop(px, py, size) {
+        var d = (py - Y) / (H - Y)
+        rings.push({ x: px, y: py, r: 0, max: size * (.6 + d * .9), sp: size * 1.1, a: Math.min(.55, .2 + size / 80) })
+        if (rings.length > 90) rings.splice(0, rings.length - 90)
       }
-      var parts = [], amb = 0
       function step(t, dt) {
-        // ripples: classic two-buffer wave
-        for (var y = 1; y < WH - 1; y++) for (var x = 1; x < W - 1; x++) {
-          var i = y * W + x
-          B[i] = ((A[i - 1] + A[i + 1] + A[i - W] + A[i + W]) / 2 - B[i]) * .975
-        }
-        var tmp = A; A = B; B = tmp
-        for (y = 0; y < WH; y++) {
-          var sy = Y + y, d = y / WH, sw = Math.sin(sy * .35 + t * 1.8) * (.3 + d * 1.6)
-          for (x = 0; x < W; x++) {
-            var p = (y * W + x) * 4, si
-            if (sy < top[x]) { si = (sy * W + x) * 4 }
-            else {
-              var j = y * W + x, ddx = x > 0 && x < W - 1 ? A[j - 1] - A[j + 1] : 0, ddy = y > 0 && y < WH - 1 ? A[j - W] - A[j + W] : 0
-              var tx = Math.min(W - 1, Math.max(0, Math.round(x + ddx * .5 + sw))), ty = Math.min(H - 1, Math.max(top[x], Math.round(sy + ddy * .5)))
-              si = (ty * W + tx) * 4
-              var sh = ddx * .7
-              o[p] = Math.min(255, base[si] + sh); o[p + 1] = Math.min(255, base[si + 1] + sh); o[p + 2] = Math.min(255, base[si + 2] + sh); o[p + 3] = 255
-              continue
-            }
-            o[p] = base[si]; o[p + 1] = base[si + 1]; o[p + 2] = base[si + 2]; o[p + 3] = 255
-          }
-        }
-        c.putImageData(out, 0, Y)
-        // now and then the lake moves on its own
-        amb -= dt; if (amb < 0) { amb = .5 + Math.random() * 1.2; drop((Math.random() * W) | 0, Y + 8 + ((Math.random() * (WH - 16)) | 0), 60, 1) }
-        // petals and leaves: each one tumbles and swings like a real falling leaf, then floats and slowly sinks
         f.clearRect(0, 0, W, H)
         var k = W / 896
-        for (var n = parts.length - 1; n >= 0; n--) {
+        for (var n = rings.length - 1; n >= 0; n--) {
+          var g = rings[n]; g.r += g.sp * dt * k; var life = 1 - g.r / (g.max * k)
+          if (life <= 0) { rings.splice(n, 1); continue }
+          f.lineWidth = Math.max(.6, 1.3 * k * life)
+          f.strokeStyle = 'rgba(255,240,228,' + (g.a * life).toFixed(3) + ')'
+          f.beginPath(); f.ellipse(g.x, g.y, g.r, g.r * .3, 0, 0, 6.3); f.stroke()
+          f.strokeStyle = 'rgba(60,40,80,' + (g.a * .5 * life).toFixed(3) + ')'
+          f.beginPath(); f.ellipse(g.x, g.y + 1.2 * k, g.r * .97, g.r * .29, 0, 0, 6.3); f.stroke()
+        }
+        // petals and leaves: each one tumbles and swings like a real falling leaf, then floats and slowly sinks
+        for (n = parts.length - 1; n >= 0; n--) {
           var q = parts[n]
           if (q.delay > 0) { q.delay -= dt; continue }
           q.age += dt
           if (!q.floating) {
             var sw = Math.sin(q.age * q.w + q.ph)
-            // falling-leaf motion: drift sideways on each swing, drop fastest through the middle of the swing, slow at the ends
             q.x += (sw * q.amp + q.wind) * k * dt
             q.y += q.vt * k * (.45 + .55 * Math.abs(Math.cos(q.age * q.w + q.ph))) * Math.min(1, q.age * 2.5) * dt
             q.r = q.r0 + sw * .9; q.fl += q.vf * dt
             var lx = Math.max(0, Math.min(W - 1, q.x | 0))
-            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 5 + Math.random() * 2; q.max = q.life; q.fl = Math.random() < .5 ? 0 : Math.PI; drop(lx, q.y | 0, 90, 2) }
+            if (q.y >= Math.max(top[lx], q.land)) { q.floating = true; q.life = 5 + Math.random() * 2; q.max = q.life; q.fl = Math.random() < .5 ? 0 : Math.PI; drop(lx, q.y | 0, 22) }
           } else {
             q.life -= dt; if (q.life <= 0) { parts.splice(n, 1); continue }
             q.x += (5 + Math.sin(q.age * .7 + q.ph) * 3) * k * dt; q.y += .6 * k * dt; q.r += Math.sin(q.age * .5 + q.ph) * .15 * dt
             q.fl = Math.round(q.fl / Math.PI) * Math.PI
           }
-          var fl = Math.cos(q.fl), sc = Math.max(.14, Math.abs(fl)), back = fl < 0
+          var fl = Math.cos(q.fl), scl = Math.max(.14, Math.abs(fl)), back = fl < 0
           f.save()
           f.translate(q.x, q.y)
-          if (q.floating) { // lying on the water: flatter, a soft shadow, and it sinks out of sight
+          if (q.floating) {
             var fade = Math.min(1, q.life / (q.max * .55))
             f.globalAlpha = .28 * fade; f.fillStyle = '#2a2440'; f.beginPath(); f.ellipse(1.2 * k, 1.6 * k, q.s * 1.05, q.s * .32, q.r, 0, 6.3); f.fill()
             f.globalAlpha = fade; f.scale(1, .42); f.rotate(q.r)
-          } else { f.rotate(q.r); f.scale(1, sc) }
+          } else { f.rotate(q.r); f.scale(1, scl) }
           ;(q.leaf ? leaf : petal)(f, q.s, back ? q.c2 : q.c1, back ? q.c1 : q.c0)
           f.restore()
         }
@@ -297,22 +287,25 @@
         for (var v = -.5; v <= .5; v += .33) { f.moveTo(s * v, 0); f.lineTo(s * (v + .28), -s * .3); f.moveTo(s * v, 0); f.lineTo(s * (v + .28), s * .3) }
         f.stroke()
       }
-      function at(e) { var b = cv.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / b.width * W), Math.round((e.clientY - b.top) / b.height * H)] }
-      var lp = null
+      function at(e) { var b = fx.getBoundingClientRect(); return [Math.round((e.clientX - b.left) / b.width * W), Math.round((e.clientY - b.top) / b.height * H)] }
+      function onWater(p) { return p[0] >= 0 && p[0] < W && p[1] < H && p[1] >= top[p[0]] + 2 }
+      var lp = null, lt = 0
       box.addEventListener('pointermove', function (e) {
-        var p = at(e)
-        if (lp) { var sp = Math.min(Math.hypot(p[0] - lp[0], p[1] - lp[1]), 30); if (p[1] > Y && p[0] >= 0 && p[0] < W && p[1] >= top[p[0]]) drop(p[0], p[1], 6 + sp * 3, 3) }
+        var p = at(e), now = performance.now()
+        if (lp && onWater(p) && now - lt > 70) {
+          var sp = Math.hypot(p[0] - lp[0], p[1] - lp[1]); if (sp > 2) { drop(p[0], p[1], 10 + Math.min(sp, 40) * .6); lt = now }
+        }
         lp = p
       })
       box.addEventListener('pointerleave', function () { lp = null })
       box.addEventListener('pointerdown', function (e) {
         var p = at(e), x = p[0], y = p[1]; if (x < 0 || x >= W || y < 0 || y >= H) return
-        if (y >= top[x]) { drop(x, y, 420, 4); return }
+        if (onWater(p)) { drop(x, y, 46); setTimeout(function () { drop(x, y, 30) }, 160); setTimeout(function () { drop(x, y, 18) }, 340); return }
         // look at the area around the tap, so a branch or a gap between leaves still counts
         var np = 0, ng = 0, R = Math.round(W / 90)
         for (var j = -R; j <= R; j += 2) for (var i = -R; i <= R; i += 2) {
           var X = x + i, Yy = y + j; if (X < 0 || X >= W || Yy < 0 || Yy >= H) continue
-          var k = (Yy * W + X) * 4, r = base[k], g = base[k + 1], b = base[k + 2]
+          var kk = (Yy * W + X) * 4, r = base[kk], g = base[kk + 1], b = base[kk + 2]
           if (r > 140 && r - g > 25 && b > g) np++; else if (g >= r - 12 && g > b + 4 && g < 200 && !(r - g > 25)) ng++
         }
         if (np + ng < 4) return
