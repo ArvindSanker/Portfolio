@@ -35,7 +35,7 @@
   // career as a metro line, oldest stop first: [year, where, role]
   var ROUTE = [['2015–18', 'Kumaraguru College', 'Master of Computer Applications'], ['2018', 'Orita Sinclair', 'Graphic designer, diploma in interaction design'], ['2019', 'Simplilearn', 'Senior graphic and motion designer'], ['2021', 'Razorpay', 'Senior communication designer'], ['2023', 'Razorpay', 'Product Designer II, gift cards'], ['2026', 'Equiti Group', 'Senior product designer']]
   var H = [
-    ['hob-kit', 'Weekday evenings', 'Left wing, always', 'I play on the left wing and support Manchester United with more loyalty than sense. Ronaldo is the greatest, and yes, I will argue about it.'],
+    ['hob-kit', 'Weekday evenings', 'Football', 'I play on the left wing, and I have stuck with Manchester United through every high and every long season. Ronaldo is the greatest of all time, and I am always up for that argument.'],
     ['hob-pots', 'Every morning', 'A home turning green', 'I grow plants at home and I am a little crazy about it. A new leaf is a good day. They have taught me more patience than any deadline.'],
     ['hob-trip', 'Long weekends', 'Solo, then family', 'Before marriage I travelled solo. Now it is family trips, on the safer side of the map. Different pace, better company.'],
     ['hob-cam', 'Always rolling', 'Influencer, pending', 'I film everything on the road, planning to be a travel influencer. The footage is ready. The editor, also me, is busy. Maybe in future.']
@@ -77,7 +77,7 @@
       '<div class="stats">' + STATS.map(function (s) { return '<div data-reveal><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' }).join('') + '</div></div></section>' +
     '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + '<h2 id="sk-h" data-reveal>Skills</h2><div class="skills">' +
       SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
-    '<section class="sec wrap" id="work" aria-labelledby="work-h">' + lbl('Selected work · Razorpay') + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
+    '<section class="sec wrap" id="work" aria-labelledby="work-h">' + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
     '<section class="sec wrap" id="awards" aria-labelledby="aw-h">' + lbl('Recognition') + '<h2 id="aw-h" class="vh">Recognition</h2><ul class="awards">' +
       AWARDS.map(function (a) { return '<li data-reveal><img class="aw-art" src="' + ART + 'aw-' + a[0] + '.webp" alt="" width="720" height="535" loading="lazy"><b>' + a[1] + '</b><span>' + a[2] + '</span></li>' }).join('') + '</ul></section>' +
     '<section class="sec wrap" id="about" aria-labelledby="about-h">' + lbl('About') + '<h2 id="about-h" data-reveal>Bengaluru, by way of Coimbatore</h2><div class="about"><div class="story" data-reveal>' +
@@ -85,7 +85,7 @@
       '<p>I finished my MCA in Coimbatore and started as a graphic designer at Orita Sinclair in Bengaluru in 2018, then moved to Simplilearn. Those years kept me busy with brand, print, motion graphics and the odd hand-coded web page, and taught me to make things read clearly.</p>' +
       '<p>In 2021 I joined Razorpay and stayed for five years, working my way from how the products were communicated into the products themselves, with nine months as a Designer in Residence at 10kDesigners along the way.</p>' +
       '<p>I\'m at Equiti Group now.</p></div>' +
-      '<figure class="polaroid"><span class="pin" aria-hidden="true"></span><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div>' +
+      '<figure class="polaroid"><img src="' + IMG.me + '" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div>' +
       '<div class="route" id="route"><p class="lbl">The route so far</p>' +
         '<div class="zones" aria-hidden="true"><span class="z1">Coimbatore</span><span class="z2">Bengaluru</span></div>' +
         '<div class="rw"><ol class="stops" aria-label="Career, oldest first">' + ROUTE.map(function (r, i) { var last = i === ROUTE.length - 1; return '<li style="--i:' + i + '"' + (last ? ' class="now" aria-current="step"' : '') + '><span class="yr">' + r[0] + '</span><span class="dot" aria-hidden="true"></span><b>' + r[1] + '</b><span class="rl">' + r[2] + (last ? '<i>Now</i>' : '') + '</span></li>' }).join('') + '</ol>' +
@@ -94,12 +94,13 @@
       H.map(function (h) { return '<li data-reveal><img class="hob-art" src="' + ART + h[0] + '.webp" alt="" width="720" height="535" loading="lazy"><p class="when">' + h[1] + '</p><h3>' + h[2] + '</h3><p>' + h[3] + '</p></li>' }).join('') + '</ul></div></section>' +
     '</main>' +
     '<footer class="foot" id="contact" aria-labelledby="contact-h"><div class="wrap foot-in">' +
-      '<div class="foot-h">' + lbl('Contact') + '<h2 id="contact-h">Say hello.</h2><p class="foot-note">Email reaches me fastest. I\'m in Bengaluru, where it\'s <span id="clock">' + bglr() + '</span> right now.</p></div>' +
-      '<dl class="reach">' +
-        '<div><dt>Email</dt><dd><button class="mail" type="button" data-copy>' + EMAIL + '<small aria-live="polite">' + COPY + '</small></button></dd></div>' +
-        (WA ? '<div><dt>WhatsApp</dt><dd><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>Send a message</a></dd></div>' : '') +
-        '<div><dt>Elsewhere</dt><dd class="links">' + LINKS.map(function (l) { return '<a href="' + l[1] + '"' + EXT + '>' + l[0] + '</a>' }).join('<span aria-hidden="true">·</span>') + '</dd></div>' +
-      '</dl></div>' +
+      '<div class="foot-h"><h2 id="contact-h">Say hello.</h2><p class="foot-note">Email reaches me fastest. I\'m in Bengaluru, where it\'s <span id="clock">' + bglr() + '</span> right now.</p></div>' +
+      '<div class="reach">' +
+        '<p class="reach-k">Write to me</p>' +
+        '<p class="reach-mail"><a href="mailto:' + EMAIL + '">' + EMAIL + '</a><button class="copy" type="button" data-copy aria-label="Copy email address"><small aria-live="polite">' + COPY + '</small></button></p>' +
+        '<ul class="elsewhere">' + (WA ? '<li><a href="https://wa.me/' + WA + '?text=' + encodeURIComponent('Hi Arvind, I saw your portfolio') + '"' + EXT + '>WhatsApp<span aria-hidden="true">↗</span></a></li>' : '') +
+          LINKS.map(function (l) { return '<li><a href="' + l[1] + '"' + EXT + '>' + l[0] + '<span aria-hidden="true">↗</span></a></li>' }).join('') + '</ul>' +
+      '</div></div>' +
       '<div class="lake" id="lake"><div class="lake-in"><canvas class="lk" aria-hidden="true"></canvas><canvas class="lk-fx" aria-hidden="true"></canvas></div></div>' +
       '<p class="wrap lake-cap"><i>Cubbon Park at dusk.</i> ' + (matchMedia('(hover: hover)').matches ? 'Move over the water, or click a tree.' : 'Drag across the water, or tap a tree.') + '</p>' +
       '<div class="foot-b"><div class="wrap"><span>© 2026 Arvind Sanker</span><a href="#hello-sec">Back to top ↑</a></div></div></footer>'
