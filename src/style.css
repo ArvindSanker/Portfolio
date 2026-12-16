@@ -56,19 +56,17 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .hero .lede { margin: clamp(14px, 2.4svh, 22px) auto 0; max-width: 34em; color: var(--body); font-size: 19px }
 .ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(20px, 3.4svh, 32px) }
 .scene { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 720 / 1280; -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%) }
-.hv { display: block; width: 100%; height: 100%; object-fit: cover }
-/* dawn: the first frame fades in over the night, then the film starts again underneath it */
-.dawn { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease-out; pointer-events: none }
-.dawn.up { opacity: 1; transition: opacity 2.6s ease-in-out }
-.dawn:not([src]) { display: none }
+.hv { position: relative; display: block; width: 100%; height: 100%; object-fit: cover }
+/* the second copy of the film sits on top and fades in at dawn */
+.hv + .hv { position: absolute; inset: 0; opacity: 0 }
 /* the band above the film wears the film's own sky; the headline turns light as night falls */
 .hero { --sky: #cddff0; display: block; min-height: 0; background-color: var(--sky); transition: background-color .5s linear }
 .hero-t { position: relative; z-index: 2; padding-bottom: 0 }
-.hero h1, .hero h1 em, .hero .lede { transition: color .9s ease, text-shadow .9s ease }
+.hero h1, .hero h1 em, .hero .lede { transition: color .4s ease, text-shadow .4s ease }
 .hero.night h1 { color: #fbf3e1; text-shadow: 0 1px 24px rgba(8, 14, 38, .45) }
 .hero.night h1 em { color: #f4d9a6 }
 .hero.night .lede { color: rgba(251, 243, 225, .84); text-shadow: 0 1px 16px rgba(8, 14, 38, .5) }
-.hero .btn { transition: background-color .9s ease, border-color .9s ease, color .9s ease }
+.hero .btn { transition: background-color .4s ease, border-color .4s ease, color .4s ease }
 .hero.night .btn { background: #fbf3e1; border-color: #fbf3e1; color: var(--fg) }
 @media (max-width: 760px) {
   .hero-t { padding-top: 22px }
