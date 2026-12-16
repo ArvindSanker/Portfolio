@@ -55,15 +55,11 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .hero h1 em { font: italic 400 1.1em/1 var(--display); letter-spacing: -.02em; color: var(--fg) }
 .hero .lede { margin: clamp(14px, 2.4svh, 22px) auto 0; max-width: 34em; color: var(--body); font-size: 19px }
 .ctas { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(20px, 3.4svh, 32px) }
-.scene { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 720 / 1280; -webkit-mask: linear-gradient(transparent, #000 10%); mask: linear-gradient(transparent, #000 10%) }
+.scene { position: relative; z-index: 1; overflow: hidden; aspect-ratio: 720 / 1280; -webkit-mask: linear-gradient(transparent, rgba(0,0,0,.35) 6%, #000 16%); mask: linear-gradient(transparent, rgba(0,0,0,.35) 6%, #000 16%) }
 .hv { display: block; width: 100%; height: 100%; object-fit: cover }
-/* the headline always sits on a deep dusk band; the film's sky fades up into it */
-.hero { --sky: #142443; display: block; min-height: 0; background: var(--sky) }
+/* paper edge: the headline sits on the page's cream, and the film's sky fades softly into it like a watercolour */
+.hero { display: block; min-height: 0; background: var(--bg) }
 .hero-t { position: relative; z-index: 2; padding-bottom: 0 }
-.hero h1 { color: #fbf3e1; text-shadow: 0 1px 24px rgba(8, 14, 38, .45) }
-.hero h1 em { color: #f4d9a6 }
-.hero .lede { color: rgba(251, 243, 225, .84); text-shadow: 0 1px 16px rgba(8, 14, 38, .5) }
-.hero .btn { background: #fbf3e1; border-color: #fbf3e1; color: var(--fg) }
 @media (max-width: 760px) {
   .hero-t { padding-top: 22px }
   .hero h1 { font-size: clamp(28px, 8vw, 34px); line-height: 1.04 }
@@ -74,7 +70,7 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 /* desktop and tablet: the whole film, edge to edge, never cropped; the headline sits in its plain sky */
 @media (min-width: 761px) {
   .hero h1 { font-size: clamp(34px, min(4.2vw, 6.4svh), 68px) }
-  .scene { aspect-ratio: 1920 / 824; -webkit-mask: linear-gradient(transparent, #000 16%); mask: linear-gradient(transparent, #000 16%) }
+  .scene { aspect-ratio: 1920 / 824; -webkit-mask: linear-gradient(transparent, rgba(0,0,0,.3) 9%, #000 26%); mask: linear-gradient(transparent, rgba(0,0,0,.3) 9%, #000 26%) }
 }
 
 /* white bands: Now and Off the clock */

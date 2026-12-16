@@ -142,7 +142,7 @@
   function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
 
   // Hero: a 20-second painted film of the three cities, morning to moonrise and back to morning, on an endless loop.
-  // The headline sits on a fixed dusk band that the film's sky fades into, so it reads the same at every hour.
+  // The headline sits on the page's cream paper and the film's sky fades up into it, so it reads the same at every hour.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
     var hero = $('#hello-sec'), ht = $('.hero-t'), v = $('.hv', scene)
@@ -165,7 +165,8 @@
         return
       }
       var H = innerWidth / AR, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
-      var top = Math.min(Math.max(avail - H, T - .22 * H), T - .08 * H)
+      // the words stay on paper: the film may slide under them only as far as its faint top edge
+      var top = Math.min(Math.max(avail - H, T - .1 * H), T - .03 * H)
       scene.style.marginTop = Math.round(top - T) + 'px'
     }
     pick(); fitFold()
