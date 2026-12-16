@@ -71,7 +71,7 @@
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. The sun sets behind the hills, the moon rises, and lamps come on along the temple, the bridge and the traffic under the metro.">' +
-        '<video class="hv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video><video class="hv" muted playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
+        '<video class="hv" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
       '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
@@ -141,26 +141,21 @@
   }
   function loaded(img, fn) { if (img.complete && img.naturalWidth) fn(); else img.addEventListener('load', fn, { once: true }) }
 
-  // Hero: a painted film of the three cities from sunset to moonrise, on an endless loop. Two copies of the film take turns:
-  // as one reaches deep night, the other starts from morning on top of it and fades in, so dawn breaks while everything
-  // keeps moving. The band above the film takes the colour of the sky you can see; the headline turns light as it darkens.
+  // Hero: a 20-second painted film of the three cities, morning to moonrise and back to morning, on an endless loop.
+  // The headline sits on a fixed dusk band that the film's sky fades into, so it reads the same at every hour.
   function initScene() {
     var scene = $('#scene'); if (!scene) return
-    var hero = $('#hello-sec'), ht = $('.hero-t'), vs = $$('.hv', scene), cur = vs[0], nxt = vs[1]
-    var phone = matchMedia('(max-width: 760px)'), AR = 1920 / 824, PAR = 720 / 1280, FADE = 2.4
-    var vis = true, k = 0, fading = false, flip = -1e4
+    var hero = $('#hello-sec'), ht = $('.hero-t'), v = $('.hv', scene)
+    var phone = matchMedia('(max-width: 760px)'), AR = 1920 / 824, PAR = 720 / 1280, vis = true
     function pick() {
       var small = phone.matches, big = innerWidth * (devicePixelRatio || 1) > 1400
-      var name = small ? 'hero-dusk-phone' : 'hero-dusk'
-      cur.poster = ART + name + (calm ? '-end' : '-start') + '.webp'
+      v.poster = ART + (small ? 'hero-dusk-phone' : 'hero-dusk') + (calm ? '-end' : '-start') + '.webp'
       if (calm) return
       var src = ART + (small ? 'hero-dusk-phone' : big ? 'hero-dusk' : 'hero-dusk-1280') + '.mp4'
-      if (cur.dataset.src === src) return
-      var at = cur.currentTime || 0
-      vs.forEach(function (v) { v.dataset.src = src; v.src = src })
-      fading = false; k = 0; nxt.style.opacity = 0
-      cur.addEventListener('loadedmetadata', function () { if (at) cur.currentTime = Math.min(at, cur.duration - FADE - .2) }, { once: true })
-      if (vis) cur.play().catch(function () {})
+      if (v.dataset.src === src) return
+      var at = v.currentTime || 0; v.dataset.src = src; v.src = src
+      v.addEventListener('loadedmetadata', function () { if (at) v.currentTime = at % v.duration }, { once: true })
+      if (vis) v.play().catch(function () {})
     }
     // desktop: the whole film fits the first screen and the headline sits in its sky, never on the mountains
     function fitFold() {
@@ -173,63 +168,11 @@
       var top = Math.min(Math.max(avail - H, T - .22 * H), T - .08 * H)
       scene.style.marginTop = Math.round(top - T) + 'px'
     }
-    // sample the top strip of what is on screen (both films, blended as they are) for the band's colour
-    var cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true })
-    cv.width = 8; cv.height = 1
-    function strip(src, w, h, a) { cx.globalAlpha = a; cx.drawImage(src, 0, 0, w, Math.max(2, h * .02), 0, 0, 8, 1) }
-    function paint(night) {
-      var d = cx.getImageData(0, 0, 8, 1).data, r = 0, g = 0, b = 0
-      for (var i = 0; i < 32; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2] }
-      r = Math.round(r / 8); g = Math.round(g / 8); b = Math.round(b / 8)
-      if (r + g + b < 12) return
-      hero.style.setProperty('--sky', 'rgb(' + r + ',' + g + ',' + b + ')')
-      if (night == null) {
-        // switch the text only when the sky has clearly changed, and never twice within a few seconds
-        var L = (.2126 * r + .7152 * g + .0722 * b) / 255, now = performance.now(), dark = hero.classList.contains('night')
-        if (L < .02 || now - flip < 2600) return
-        night = dark ? L < .55 : L < .42
-        if (night !== dark) flip = now
-      }
-      hero.classList.toggle('night', night)
-    }
-    function sample() {
-      if (!cur.videoWidth) return
-      try {
-        strip(cur, cur.videoWidth, cur.videoHeight, 1)
-        if (k > 0 && nxt.videoWidth) strip(nxt, nxt.videoWidth, nxt.videoHeight, k)
-        paint()
-      } catch (e) {}
-    }
     pick(); fitFold()
     addEventListener('resize', function () { pick(); fitFold() })
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFold)
-    if (calm) {
-      var im = new Image(); im.onload = function () { strip(im, im.width, im.height, 1); paint(true) }
-      im.src = cur.poster; return
-    }
-    function play(v) { v.play().catch(function () {}) }
-    function tick() {
-      requestAnimationFrame(tick)
-      if (!vis || document.hidden || !cur.duration) return
-      // deep night: start the next morning on top
-      if (!fading && cur.currentTime >= cur.duration - FADE - .15) {
-        fading = true; nxt.currentTime = 0; nxt.style.zIndex = 2; cur.style.zIndex = 1; play(nxt)
-      }
-      if (fading) {
-        k = Math.min(1, nxt.currentTime / FADE)
-        k = k * k * (3 - 2 * k)
-        nxt.style.opacity = k
-        if (nxt.currentTime >= FADE) {
-          fading = false; k = 0
-          var o = cur; cur = nxt; nxt = o
-          nxt.pause(); nxt.style.opacity = 0; nxt.currentTime = 0
-        }
-      }
-      sample()
-    }
-    cur.addEventListener('loadeddata', sample)
-    requestAnimationFrame(tick)
-    function resume() { if (vis && !document.hidden) { play(cur); if (fading) play(nxt) } else { cur.pause(); nxt.pause() } }
+    if (calm) return
+    function resume() { if (vis && !document.hidden) v.play().catch(function () {}); else v.pause() }
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting; resume() }).observe(scene)
     document.addEventListener('visibilitychange', resume)
   }
