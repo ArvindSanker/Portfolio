@@ -70,7 +70,7 @@
       '<h1>I\u2019m Arvind. A senior product designer who <em>thinks in systems</em> and <em>builds with AI</em>.</h1>' +
       '<p class="lede">Now at Equiti Group, after five years at Razorpay.</p>' +
       '<div class="ctas"><a class="btn" href="#work"><span>See the work</span>' + I.arrow + '</a></div></div>' +
-      '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. The sun sets behind the hills, the moon rises, and lamps come on along the temple, the bridge and the traffic under the metro.">' +
+      '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. Morning mist rolls in over the river and through the hills, then slowly clears.">' +
         '<video class="hv" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
     '</section>' +
     '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
@@ -149,9 +149,9 @@
     var phone = matchMedia('(max-width: 760px)'), AR = 1920 / 824, PAR = 720 / 1280, vis = true
     function pick() {
       var small = phone.matches, big = innerWidth * (devicePixelRatio || 1) > 1400
-      v.poster = ART + (small ? 'hero-dusk-phone' : 'hero-dusk') + (calm ? '-end' : '-start') + '.webp'
+      v.poster = ART + (small ? 'hero-mist-phone' : 'hero-mist') + '-start.webp'
       if (calm) return
-      var src = ART + (small ? 'hero-dusk-phone' : big ? 'hero-dusk' : 'hero-dusk-1280') + '.mp4'
+      var src = ART + (small ? 'hero-mist-phone' : big ? 'hero-mist' : 'hero-mist-1280') + '.mp4'
       if (v.dataset.src === src) return
       var at = v.currentTime || 0; v.dataset.src = src; v.src = src
       v.addEventListener('loadedmetadata', function () { if (at) v.currentTime = at % v.duration }, { once: true })
@@ -161,7 +161,7 @@
     function fitFold() {
       if (phone.matches) {
         // phones: the moon rises in the top-left of the sky; the film starts so the moon clears the button
-        scene.style.marginTop = Math.round(10 - .083 * innerWidth / PAR) + 'px'
+        scene.style.marginTop = Math.round(10 - .2 * innerWidth / PAR) + 'px'
         return
       }
       var H = innerWidth / AR, T = ht.offsetHeight, avail = innerHeight - hero.offsetTop
