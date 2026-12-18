@@ -3,15 +3,16 @@ import { since, bengaluruTime, attr } from './format.js'
 import { MARK } from './mark.js'
 
 const EXT = ' target="_blank" rel="noopener"'
-const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>'
+const ARROW = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg>'
 const map = (list, fn) => list.map(fn).join('')
 
 export const copyLabel = (finePointer) => (finePointer ? 'Click to copy' : 'Tap to copy')
 
 function header() {
+  const menu = '<button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sections"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 8h20M2 16h20"/></svg></button>'
   return `<header class="top" id="top"><div class="top-in"><a class="name" href="#hello-sec">${MARK}<span>Arvind Sanker</span></a>` +
-    `<nav aria-label="Sections">${map(C.NAV, ([id, label]) => `<a href="#${id}" data-nav="${id}">${label}</a>`)}` +
-    `<a class="pill" href="${C.RESUME}"${EXT}>Résumé</a></nav></div></header>`
+    `<nav aria-label="Sections">${menu}<div id="sections">${map(C.NAV, ([id, label]) => `<a href="#${id}" data-nav="${id}">${label}</a>`)}` +
+    `</div><a class="pill" href="${C.RESUME}"${EXT}>Résumé</a></nav></div></header>`
 }
 
 function hero() {
@@ -29,21 +30,21 @@ function now() {
 }
 
 function skills() {
-  return '<section class="sec wrap" id="skills" aria-labelledby="sk-h"><h2 id="sk-h" data-reveal>Skills</h2><div class="skills">' +
-    map(C.SKILLS, ([group, items]) => `<div data-reveal><h3>${group}</h3><ul>${map(items, (i) => `<li>${i}</li>`)}</ul></div>`) +
+  return '<section class="sec wrap" id="skills" aria-labelledby="sk-h"><h2 id="sk-h" data-reveal>How I work</h2><div class="skills">' +
+    map(C.APPROACH, ([title, body]) => `<div data-reveal><h3>${title}</h3><p>${body}</p></div>`) +
     '</div></section>'
 }
 
 function caseStudy(p) {
   return '<article class="case" data-reveal>' +
-    `<a class="case-fig" href="${attr(p.url)}"${EXT} aria-label="Open the ${attr(p.name)} case study (opens in a new tab)">` +
-    `<img src="${C.IMG[p.img]}" alt="${attr(p.alt)}" width="1600" height="1000" loading="lazy"></a>` +
-    `<div class="case-t"><h3>${p.title}</h3><p class="sum">${p.sum}</p>` +
-    `<a class="case-go" href="${attr(p.url)}"${EXT}>View case study <span aria-hidden="true">→</span></a></div></article>`
+    `<div class="case-fig"><img src="${C.IMG[p.img]}" alt="${attr(p.alt)}" width="1600" height="1000" loading="lazy"></div>` +
+    `<div class="case-t"><div class="case-meta"><span>Razorpay · ${p.category}</span>` +
+    `<a class="case-go" href="${attr(p.url)}"${EXT} aria-label="View case study in Figma – ${attr(p.name)} (opens in a new tab)">View in Figma <span aria-hidden="true">↗</span></a></div>` +
+    `<h3>${p.title}</h3><p class="sum">${p.sum}</p></div></article>`
 }
 
 function work() {
-  return `<section class="sec wrap" id="work" aria-labelledby="work-h"><h2 id="work-h" data-reveal>Case studies</h2><div class="cases">${map(C.CASES, caseStudy)}</div></section>`
+  return `<section class="sec wrap" id="work" aria-labelledby="work-h"><h2 id="work-h" data-reveal>Selected work</h2><div class="cases">${map(C.CASES, caseStudy)}</div></section>`
 }
 
 function awards() {
@@ -65,7 +66,7 @@ function about(date) {
     `<figure class="polaroid"><img src="${C.IMG.me}" alt="Arvind Sanker" width="640" height="800" loading="lazy"><figcaption>Arvind, Bengaluru</figcaption></figure></div>` +
     '<div class="route" id="route"><p class="lbl">The route so far</p>' +
     `<div class="rw"><ol class="stops" aria-label="Career, oldest first">${map(C.ROUTE, (r, i) => stop(r, i, date))}</ol>` +
-    `<img class="rt" src="${C.ART}route-train.webp" alt="" width="568" height="83" aria-hidden="true"></div></div></section>`
+    `</div></div></section>`
 }
 
 function off() {
@@ -90,6 +91,6 @@ function footer({ finePointer, hover, date }) {
 // The whole page. `env` says what the device can do; `date` is injectable for tests.
 export function renderPage({ finePointer = true, hover = true, date = new Date() } = {}) {
   return '<a class="skip" href="#work">Skip to work</a>' + header() +
-    `<main>${hero()}${now()}${skills()}${work()}${awards()}${about(date)}${off()}</main>` +
+    `<main>${hero()}${work()}${now()}${skills()}${awards()}${about(date)}${off()}</main>` +
     footer({ finePointer, hover, date })
 }

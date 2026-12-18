@@ -30,15 +30,15 @@ test('every image loads once scrolled into view', async ({ page }) => {
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) }
   })
-  await page.waitForLoadState('networkidle')
-  const broken = await page.evaluate(() => [...document.images].filter((i) => !i.complete || !i.naturalWidth).map((i) => i.src))
-  expect(broken).toEqual([])
+  await expect.poll(() => page.evaluate(() =>
+    [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.src)
+  ), { timeout: 10000 }).toEqual([])
 })
 
 test('nav links reach their sections', async ({ page, isMobile }) => {
-  test.skip(isMobile, 'phones show only the Résumé button in the header')
   await page.goto('/')
   for (const id of ['work', 'about', 'contact']) {
+    if (isMobile) await page.getByRole('button', { name: 'Menu' }).click()
     await page.locator(`nav [data-nav="${id}"]`).click()
     await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.1 })
   }

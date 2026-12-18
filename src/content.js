@@ -17,40 +17,41 @@ export const LINKS = [
 export const NAV = [['work', 'Work'], ['about', 'About'], ['contact', 'Contact']]
 
 export const HERO = {
-  title: 'I’m Arvind. A senior product designer who <em>thinks in systems</em> and <em>builds with AI</em>.',
-  lede: 'Now at Equiti Group, after five years at Razorpay.',
+  title: 'I’m Arvind. I design for the moments when <em>money changes hands.</em>',
+  lede: 'I’m a senior product designer at Equiti Group, where I design tools for stock traders. Before that, I spent five years at Razorpay.',
   scene: 'Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. Morning mist rolls in over the river and through the hills, then slowly clears.',
 }
 
 export const NOW_AT = 'Equiti Group · since July 2026'
 // [label, sentence]; the first row is the lead
 export const NOW = [
-  ['Building', 'Equiti’s stocks product, redesigned end to end inside a trading super app used by 5&nbsp;lakh+ people.'],
-  ['Also', 'Built Equiti’s design system from scratch: 15+&nbsp;components the whole design team now uses.'],
+  ['Stocks', 'I’m redesigning how people invest in stocks within Equiti’s trading app, which serves over 500,000 people.'],
+  ['Design system', 'I built Equiti’s design system from scratch. The whole design team now uses its 15+ components.'],
 ]
 
-// word for word from the résumé
-export const SKILLS = [
-  ['Design', ['Product design', 'User research', 'Usability testing', 'Interaction design', 'Design systems', 'Prototyping', 'Information architecture', 'Typography']],
-  ['AI', ['Claude Code', 'Custom Claude skills', 'AI agent workflows', 'MCP integrations', 'Prompt and context engineering', 'AI-assisted prototyping', 'Human-in-the-loop review']],
+export const APPROACH = [
+  ['Designing for the exceptions', 'What happens when a gift card covers only part of an order? I designed checkout so shoppers can see what’s left to pay and choose how to cover it.'],
+  ['Making order status clear', 'Merchants needed to know which gift card orders were still processing and which had failed. I designed the order details and used Claude Code to help build the console’s front end.'],
 ]
 
 export const CASES = [
   {
     url: 'https://www.figma.com/deck/ekIWiXMlcyLfg4REkVmmGI/Merchants-can-now-issue-gift-cards--in-under-a-minute?node-id=2-10&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
     name: 'Gift Card Operations',
-    title: 'Gift-card operations that merchants run themselves',
+    title: 'Gift card issuance went from weeks to under a minute',
+    category: 'Merchant tools',
     img: 'w1',
     alt: 'Gift card orders dashboard with order detail drawers: generated, processing and failed',
-    sum: 'Enterprise merchants relied on resellers, manual files and support loops to issue gift cards. I designed a self-serve console for ordering, tracking and support, and built its front end with Claude Code.',
+    sum: 'I designed a self-service console so merchants could issue and track gift cards without waiting on a reseller.',
   },
   {
     url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
     name: 'Gift Cards on Checkout',
-    title: 'Gift cards on checkout, with split payment',
+    title: 'When a gift card covers only part of the bill',
+    category: 'Checkout',
     img: 'w2',
     alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment',
-    sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.',
+    sum: 'Gift cards come in fixed values. Carts do not. I designed a split payment flow so shoppers could pay the balance by UPI or card.',
   },
 ]
 

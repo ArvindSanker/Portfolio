@@ -5,6 +5,23 @@ import { bengaluruTime } from './format.js'
 // Header gets a hairline once the page moves.
 export function initHeader() {
   const top = $('#top')
+  const toggle = $('.menu-toggle', top)
+  const nav = $('nav', top)
+  const setOpen = open => toggle.setAttribute('aria-expanded', String(open))
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'))
+  document.addEventListener('click', e => {
+    if (!toggle.contains(e.target)) setOpen(false)
+  })
+  document.addEventListener('focusin', e => {
+    if (!nav.contains(e.target)) setOpen(false)
+  })
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false)
+      toggle.focus()
+    }
+  })
+  matchMedia('(max-width: 640px)').addEventListener('change', () => setOpen(false))
   let solid = false
   const update = () => {
     const s = scrollY > 8
@@ -18,7 +35,7 @@ export function initHeader() {
 export function initNav() {
   if (!('IntersectionObserver' in window)) return
   const links = $$('[data-nav]', $('#top'))
-  const owner = { off: 'about', now: '', 'hello-sec': '' } // sections that light up another link, or none
+  const owner = { off: 'about', now: '', skills: '', awards: '', 'hello-sec': '' } // sections that light up another link, or none
   let cur = ''
   const io = new IntersectionObserver((es) => {
     for (const e of es) {
@@ -33,7 +50,7 @@ export function initNav() {
       }
     }
   }, { rootMargin: '-40% 0px -55% 0px' })
-  $$('#hello-sec, #now, #work, #about, #off, #contact').forEach((s) => io.observe(s))
+  $$('#hello-sec, #now, #skills, #awards, #work, #about, #off, #contact').forEach((s) => io.observe(s))
 }
 
 // Fade sections in as they arrive, and run the career line once. Skipped entirely for reduced motion.
