@@ -21,9 +21,8 @@
   ]
   // now: [label, sentence]
   var NOW = [
-    ['Building', 'Equiti’s stocks product, redesigned end to end inside a trading super app used by 5&nbsp;lakh+ people. 1&nbsp;lakh+ users moved onto stocks after launch.'],
-    ['Also', 'Built Equiti’s design system from scratch: 15+&nbsp;components the whole design team now uses.'],
-    ['Leading', 'Design across three modules with product and engineering, and guiding one designer.']
+    ['Building', 'Equiti’s stocks product, redesigned end to end inside a trading super app used by 5&nbsp;lakh+ people.'],
+    ['Also', 'Built Equiti’s design system from scratch: 15+&nbsp;components the whole design team now uses.']
   ]
   // recognition: [icon, title, where and when]
   var AWARDS = [
