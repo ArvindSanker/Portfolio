@@ -19,7 +19,12 @@
     { url: 'https://www.figma.com/deck/ekIWiXMlcyLfg4REkVmmGI/Merchants-can-now-issue-gift-cards--in-under-a-minute?node-id=2-10&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Card Operations', meta: '01 · Enterprise console · Product Designer II, 2023–26', title: 'Gift-card operations that merchants run themselves', out: '₹500 Cr+', outl: 'gift card GMV, up from ₹55 Cr. The target was ₹209 Cr.', img: 'w1', alt: 'Gift card orders dashboard with order detail drawers: generated, processing and failed', sum: 'Enterprise merchants relied on resellers, manual files and support loops to issue gift cards. I designed a self-serve console for ordering, tracking and support, and built its front end with Claude Code.' },
     { url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1', name: 'Gift Cards on Checkout', meta: '02 · Razorpay Checkout · Product Designer II, 2023–26', title: 'Gift cards on checkout, when the balance isn\'t enough', out: '₹45 Cr+', outl: 'early GMV, beating the ₹38 Cr target.', img: 'w2', alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment', sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.' }
   ]
-  var STATS = [['5 lakh+', 'users in the super app'], ['1 lakh+', 'users onboarded to stocks after launch'], ['15+', 'components in the design system I built'], ['3', 'modules I lead, guiding one designer']]
+  // now: [label, sentence]
+  var NOW = [
+    ['Designing', 'I own the stocks product in Equiti’s trading super app, used by 5&nbsp;lakh+ people. I redesigned it end to end, and 1&nbsp;lakh+ users moved onto stocks after launch.'],
+    ['Also', 'Built Equiti’s design system from scratch: 15+ components the whole design team now uses. I lead design across three modules and guide one designer.'],
+    ['Building', 'AI tools for my team: a Claude Code skill that adapts one screen for web, tablet and mobile, and a Jira-to-Figma agent that drafts small fixes and prepares handoff.']
+  ]
   // recognition: [icon, title, where and when]
   var AWARDS = [
     ['cup', 'AI Hackathon, winner', 'Razorpay · 2025'],
@@ -73,9 +78,9 @@
       '<div class="scene" id="scene" role="img" aria-label="Illustrated panorama of a Madurai temple tower, the Coimbatore hills and the Bengaluru skyline by a river. Morning mist rolls in over the river and through the hills, then slowly clears.">' +
         '<video class="hv" muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video></div>' +
     '</section>' +
-    '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' + lbl('Now · Equiti Group · since July 2026') +
-      '<div class="now-row"><h2 id="now-h" data-reveal>I own the stocks product in Equiti\'s trading super app.</h2><p data-reveal>Redesigned end to end.</p></div>' +
-      '<div class="stats">' + STATS.map(function (s) { return '<div data-reveal><b>' + s[0] + '</b><span>' + s[1] + '</span></div>' }).join('') + '</div></div></section>' +
+    '<section class="band" id="now" aria-labelledby="now-h"><div class="wrap">' +
+      '<p class="now-k"><span>Now</span><span class="now-at">Equiti Group · since July 2026</span></p><h2 id="now-h" class="vh">Now</h2>' +
+      '<dl class="now-list">' + NOW.map(function (n, i) { return '<div data-reveal' + (i ? '' : ' class="lead"') + '><dt>' + n[0] + '</dt><dd>' + n[1] + '</dd></div>' }).join('') + '</dl></div></section>' +
     '<section class="sec wrap" id="skills" aria-labelledby="sk-h">' + '<h2 id="sk-h" data-reveal>Skills</h2><div class="skills">' +
       SKILLS.map(function (s) { return '<div data-reveal><h3>' + s[0] + '</h3><ul>' + s[1].map(function (i) { return '<li>' + i + '</li>' }).join('') + '</ul></div>' }).join('') + '</div></section>' +
     '<section class="sec wrap" id="work" aria-labelledby="work-h">' + '<h2 id="work-h" data-reveal>Case studies</h2><div class="cases">' + P.map(caseStudy).join('') + '</div></section>' +
