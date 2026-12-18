@@ -47,7 +47,7 @@ export const CASES = [
   {
     url: 'https://www.figma.com/deck/It31h46feVEQ7hR43btomy/Case-Study-%E2%80%94-Gift-Cards-on-Checkout?node-id=3-2&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1',
     name: 'Gift Cards on Checkout',
-    title: 'Gift cards on checkout, when the balance isn’t enough',
+    title: 'Gift cards on checkout, with split payment',
     img: 'w2',
     alt: 'Checkout on desktop with a gift card applied, and phone screens for adding a gift card and a successful payment',
     sum: 'Gift cards come in fixed values. Carts do not. I designed split payment, so a shopper pays the rest with UPI or a card in the same checkout.',
