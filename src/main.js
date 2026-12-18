@@ -21,9 +21,9 @@
   ]
   // now: [label, sentence]
   var NOW = [
-    ['Designing', 'I own the stocks product in Equiti’s trading super app, used by 5&nbsp;lakh+ people. I redesigned it end to end, and 1&nbsp;lakh+ users moved onto stocks after launch.'],
-    ['Also', 'Built Equiti’s design system from scratch: 15+ components the whole design team now uses. I lead design across three modules and guide one designer.'],
-    ['Building', 'AI tools for my team: a Claude Code skill that adapts one screen for web, tablet and mobile, and a Jira-to-Figma agent that drafts small fixes and prepares handoff.']
+    ['Building', 'Equiti’s stocks product, redesigned end to end inside a trading super app used by 5&nbsp;lakh+ people. 1&nbsp;lakh+ users moved onto stocks after launch.'],
+    ['Also', 'Built Equiti’s design system from scratch: 15+&nbsp;components the whole design team now uses.'],
+    ['Leading', 'Design across three modules with product and engineering, and guiding one designer.']
   ]
   // recognition: [icon, title, where and when]
   var AWARDS = [

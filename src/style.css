@@ -83,10 +83,10 @@ h2.sm { font-size: clamp(28px, 2.8vw, 36px) }
 .now-k .now-at { font-weight: 500; letter-spacing: .06em; color: var(--mute) }
 .now-k::after { content: ''; flex: 1; height: 1px; margin-left: 8px; background: var(--line2) }
 .now-list { margin: 0 }
-.now-list div { display: grid; grid-template-columns: minmax(140px, 220px) minmax(0, 70ch); align-items: start; gap: 8px 32px; padding: 22px 0 }
-.now-list dt { padding-top: .45em; font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
+.now-list div { display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 980px); align-items: start; gap: 8px 32px; padding: 22px 0 }
+.now-list dt { padding-top: .7em; font-weight: 600; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--mute) }
 .now-list .lead dt { display: flex; align-self: start; align-items: center; gap: 10px; color: var(--ac) } .now-list .lead dt::before { content: ''; width: 9px; height: 9px; background: var(--ac) }
-.now-list dd { margin: 0; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.6; color: var(--fg); text-wrap: pretty }
+.now-list dd { margin: 0; font-size: clamp(19px, 1.9vw, 26px); line-height: 1.55; letter-spacing: -.005em; color: var(--fg); text-wrap: pretty }
 @media (max-width: 640px) { .now-list div { grid-template-columns: 1fr; padding: 16px 0 } .now-list dt { padding-top: 0 } }
 
 /* sections */
