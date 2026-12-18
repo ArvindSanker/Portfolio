@@ -6,3 +6,5 @@ dist/
 
 # third-party agent skills (restore with: npx skills install)
 .agents/
+test-results/
+playwright-report/
